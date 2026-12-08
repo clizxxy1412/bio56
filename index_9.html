@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Study Master">
+<meta name="theme-color" content="#0b1018">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<title>Study Master · Bio 5–6</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b1018;--card:#141c28;--card2:#1b2636;--line:#26344a;--tx:#e8eef7;--mut:#8ea0b8;--acc:#6cc6ff;--good:#3ddc84;--bad:#ff5c6c;--gold:#ffc94d;--form:#ffd166;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Rounded",system-ui,sans-serif;overscroll-behavior:none}
+body{min-height:100vh;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.view{display:none;padding:calc(var(--sat) + 14px) 16px calc(var(--sab) + 96px);max-width:560px;margin:0 auto}
+.view.on{display:block}
+h1{font-size:22px;margin:0;letter-spacing:.3px}
+.sub{color:var(--mut);font-size:13px}
+/* tabs */
+#tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0d141fee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:var(--sab);z-index:20}
+#tabs button{flex:1;background:none;padding:10px 0 12px;color:var(--mut);font-size:12px;font-weight:600}
+#tabs button b{display:block;font-size:22px}
+#tabs button.on{color:var(--acc)}
+body.inround #tabs{display:none}
+/* home */
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.stage{position:relative;height:270px;display:flex;align-items:flex-end;justify-content:center;margin-top:6px}
+.pedestal{position:absolute;bottom:14px;width:210px;height:44px;border-radius:50%;background:radial-gradient(ellipse at center,var(--form) 0%,#0000 70%);opacity:.55;filter:blur(2px)}
+.pedestal:after{content:"";position:absolute;inset:10px 22px;border-radius:50%;background:#1d2a3d;border:2px solid #ffffff22;box-shadow:0 0 30px var(--form)}
+.bud{position:relative;width:230px;height:230px;margin-bottom:26px;filter:drop-shadow(0 8px 22px #0008);transition:transform .2s}
+.bud svg{width:100%;height:100%}
+.idle{animation:idle 3s ease-in-out infinite}
+@keyframes idle{50%{transform:translateY(-8px) scale(1.02,.98)}}
+.hop{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{30%{transform:translateY(-22px) scale(.95,1.08)}60%{transform:translateY(0) scale(1.08,.92)}}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.spin{animation:sp 9s linear infinite}.spinslow{animation:sp 30s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.flicker{animation:fl .35s ease-in-out infinite alternate;transform-origin:100px 112px}
+@keyframes fl{to{transform:scale(1.05,1.08);opacity:.8}}
+.flap{animation:flap 1.6s ease-in-out infinite}
+@keyframes flap{50%{transform:rotate(-8deg)}}
+.bob{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.formname{text-align:center;font-size:24px;font-weight:800;margin-top:-6px;color:var(--form);text-shadow:0 0 18px color-mix(in srgb,var(--form) 60%,transparent)}
+.formdesc{text-align:center;color:var(--mut);font-size:13px;margin-bottom:10px}
+.lvrow{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:0 2px 5px}
+.lvrow b{color:var(--tx)}
+.xpbar{position:relative;height:14px;border-radius:9px;background:#0a0f17;border:1px solid var(--line);overflow:hidden}
+.xpfill{position:absolute;inset:0 auto 0 0;width:0;border-radius:9px;background:linear-gradient(90deg,var(--acc),#a98bff,#ff7ad9);transition:width .7s cubic-bezier(.34,1.56,.64,1)}
+.xpfill:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 30%,#fff7 50%,#0000 70%);background-size:200% 100%;animation:shim 1.8s linear infinite}
+@keyframes shim{from{background-position:150% 0}to{background-position:-50% 0}}
+.nextevo{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:14px 0}
+.nextevo .sil{width:58px;height:58px;filter:brightness(0) drop-shadow(0 0 6px #6cc6ff88)}
+.nextevo .sil svg{width:100%;height:100%}
+.nextevo .q{font-size:20px;font-weight:800;letter-spacing:2px}
+.big{display:block;width:100%;padding:18px;border-radius:18px;font-size:20px;font-weight:800;background:linear-gradient(135deg,#4facfe,#a26bff);box-shadow:0 8px 28px #5d7bff66;margin-top:6px}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.03);box-shadow:0 10px 40px #8a6bffaa}}
+.sec{display:block;width:100%;padding:15px;border-radius:16px;font-size:17px;font-weight:700;background:var(--card2);border:1px solid var(--line);margin-top:10px}
+.note{color:var(--mut);font-size:12.5px;text-align:center;margin-top:14px;line-height:1.5}
+/* round */
+.hud{position:sticky;top:0;z-index:10;margin:calc(-1*var(--sat) - 14px) -16px 8px;padding:calc(var(--sat) + 8px) 14px 8px;background:#0b1018f0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hudrow{display:flex;align-items:center;gap:10px}
+.minibud{width:50px;height:50px;flex:none}
+.minibud svg{width:100%;height:100%}
+.hudmid{flex:1}
+.hudmid .lvrow{margin-bottom:3px}
+.streak{min-width:64px;text-align:center;font-weight:900;font-size:18px;padding:5px 8px;border-radius:12px;background:var(--card2);transition:all .3s}
+.streak small{display:block;font-size:9.5px;font-weight:700;opacity:.8;letter-spacing:.3px}
+.glowbar{height:3px;margin:8px -14px -8px;background:transparent;transition:all .4s}
+.hud.pulse2{animation:hp .45s}
+@keyframes hp{40%{box-shadow:0 0 0 2px var(--acc) inset,0 6px 30px #6cc6ff55}}
+.quit{background:none;color:var(--mut);font-size:22px;padding:0 2px}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0 12px}
+.dots i{width:22px;height:7px;border-radius:4px;background:var(--line)}
+.dots i.cur{background:var(--acc)}.dots i.r{background:var(--good)}.dots i.w{background:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.qmeta{font-size:11.5px;color:var(--mut);font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:8px}
+.qtext{font-size:17px;line-height:1.45}
+.qtext svg.fig{display:block;width:100%;height:auto;margin:12px 0 2px;border-radius:12px;background:#0e1620}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.opt{position:relative;display:flex;gap:10px;align-items:flex-start;text-align:left;padding:13px 14px;border-radius:14px;background:var(--card2);border:2px solid var(--line);font-size:15.5px;line-height:1.35;transition:transform .1s}
+.opt:active{transform:scale(.98)}
+.opt .L{flex:none;width:24px;height:24px;border-radius:8px;background:#ffffff10;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.opt.good{border-color:var(--good);background:#13341f}.opt.good .L{background:var(--good);color:#032}
+.opt.bad{border-color:var(--bad);background:#3a1820}.opt.bad .L{background:var(--bad)}
+.opt.sel{border-color:var(--acc);background:#16304a}.opt.sel .L{background:var(--acc);color:#012}
+.opt.dim{opacity:.5}
+.burst{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid var(--good);animation:bu .6s ease-out forwards;pointer-events:none}
+@keyframes bu{to{transform:scale(18);opacity:0}}
+.fb{margin-top:12px;padding:13px 14px;border-radius:14px;font-size:14.5px;line-height:1.5;background:#101824;border:1px solid var(--line)}
+.fb .v{font-weight:900;font-size:16px;margin-bottom:4px}
+.fb details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.fb summary{color:var(--acc);font-weight:700;cursor:pointer}
+.fb .full{margin-top:8px;font-size:14px}
+.fb .full .rq{color:var(--mut);font-style:italic;margin-bottom:6px}
+.next{display:block;width:100%;margin-top:12px;padding:16px;border-radius:16px;font-size:18px;font-weight:800;background:linear-gradient(135deg,#4facfe,#a26bff)}
+.next:disabled{opacity:.4}
+.hintb{background:none;color:var(--mut);font-size:13px;margin-top:10px;text-decoration:underline}
+/* floating fx */
+#fxl{position:fixed;inset:0;pointer-events:none;z-index:60}
+.float{position:fixed;font-weight:900;font-size:34px;color:var(--gold);text-shadow:0 0 16px #ffb30099,0 2px 0 #0008;animation:fu 1.2s ease-out forwards;z-index:61;text-align:center;transform:translateX(-50%)}
+.float small{display:block;font-size:14px;color:#ffd98a}
+@keyframes fu{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-10px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-80px) scale(1)}}
+.orb{position:fixed;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(circle,#fff,#ffd86b 40%,#ff9a3c);box-shadow:0 0 14px #ffc94d,0 0 28px #ff9a3c;z-index:62}
+#vign{position:fixed;inset:0;pointer-events:none;z-index:59;box-shadow:inset 0 0 120px 30px #ff2d4d;opacity:0;transition:opacity .15s}
+#vign.on{opacity:.85}
+#banner{position:fixed;left:0;right:0;top:38%;z-index:70;text-align:center;pointer-events:none;display:none}
+#banner .in{display:inline-block;padding:18px 26px;border-radius:22px;background:linear-gradient(135deg,#ff8a00,#ff3d77,#a24bff);font-weight:900;font-size:28px;box-shadow:0 0 60px #ff5a7a99;animation:bn 1.7s ease-out forwards}
+#banner .in small{display:block;font-size:15px;opacity:.9}
+@keyframes bn{0%{transform:scale(.2) rotate(-8deg);opacity:0}15%{transform:scale(1.15) rotate(2deg);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1.1) translateY(-30px);opacity:0}}
+#lost{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:70;background:#3a1820;border:1px solid var(--bad);padding:10px 16px;border-radius:14px;font-weight:800;display:none;white-space:nowrap}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:95}
+/* overlays */
+#ovl{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;flex-direction:column;background:#05080dee;text-align:center;overflow:hidden;padding:20px}
+#ovl.on{display:flex}
+.rays{position:absolute;left:50%;top:44%;width:900px;height:900px;margin:-450px;border-radius:50%;background:repeating-conic-gradient(var(--rc,#ffd166) 0 8deg,#0000 8deg 22deg);opacity:.25;animation:sp 12s linear infinite;mask:radial-gradient(circle,#000 10%,#0000 65%);-webkit-mask:radial-gradient(circle,#000 10%,#0000 65%)}
+.rays.r2{animation-direction:reverse;animation-duration:18s;opacity:.18}
+.rays.rainbow{background:repeating-conic-gradient(#ff4d4d 0 8deg,#0000 8deg 15deg,#ffd43b 15deg 23deg,#0000 23deg 30deg,#51cf66 30deg 38deg,#0000 38deg 45deg,#4dabf7 45deg 53deg,#0000 53deg 60deg,#cc5de8 60deg 68deg,#0000 68deg 75deg);opacity:.35}
+.glowring{position:absolute;left:50%;top:44%;width:260px;height:260px;margin:-130px;border-radius:50%;box-shadow:0 0 80px 30px var(--rc,#ffd166);opacity:.5}
+.ovbud{position:relative;width:220px;height:220px;z-index:2}
+.ovbud svg{width:100%;height:100%}
+.pop{animation:pop .7s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:scale(0) rotate(-180deg)}}
+.lvtitle{position:relative;z-index:2;font-size:46px;font-weight:900;letter-spacing:2px;color:var(--gold);text-shadow:0 0 24px #ffb300}
+.lvtitle span{display:inline-block;animation:drop .5s cubic-bezier(.3,1.8,.5,1) backwards}
+@keyframes drop{from{transform:translateY(-120px) scale(2);opacity:0}}
+.lvnums{position:relative;z-index:2;font-size:24px;font-weight:800;margin:6px 0 18px}
+.ovbtn{position:relative;z-index:2;padding:15px 40px;border-radius:16px;font-size:18px;font-weight:800;background:linear-gradient(135deg,#4facfe,#a26bff);animation:fadein .5s backwards}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}}
+.evtext{position:relative;z-index:3;font-size:22px;font-weight:800;min-height:34px}
+.tremble{animation:trem .1s linear infinite}
+@keyframes trem{25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-3px)}}
+.quake{animation:quake .12s linear infinite}
+@keyframes quake{25%{transform:translate(-8px,5px)}50%{transform:translate(7px,-6px)}75%{transform:translate(-6px,-6px)}}
+.whitesil{filter:brightness(0) invert(1) drop-shadow(0 0 20px #fff)}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff,0 0 20px var(--rc,#ffd166);z-index:3}
+.ering{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px;border-radius:50%;border:4px solid var(--rc,#fff);animation:er .5s ease-out forwards;z-index:1}
+@keyframes er{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+#white{position:fixed;inset:0;background:#fff;z-index:96;opacity:0;pointer-events:none;transition:opacity .25s}
+.shock{position:absolute;left:50%;top:44%;width:40px;height:40px;margin:-20px;border-radius:50%;border:8px solid #fff;animation:shk .9s ease-out forwards;z-index:4}
+@keyframes shk{to{transform:scale(30);opacity:0}}
+.evolved{position:relative;z-index:3;font-size:44px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#fff,var(--rc,#ffd166),#fff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .6s cubic-bezier(.3,1.7,.5,1)}
+.evname{position:relative;z-index:3;font-size:30px;font-weight:900;color:var(--rc);text-shadow:0 0 22px var(--rc);min-height:40px}
+.cmp{position:relative;z-index:3;display:flex;align-items:center;gap:10px;margin:8px 0 16px;color:var(--mut)}
+.cmp div{width:56px;height:56px}.cmp svg{width:100%;height:100%}
+.spinin{animation:spinin 1.1s cubic-bezier(.2,1.2,.4,1)}
+@keyframes spinin{from{transform:scale(0) rotate(-540deg)}}
+/* exam */
+.exhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.exhead .t{font-variant-numeric:tabular-nums;font-weight:800;color:var(--mut)}
+.small{padding:8px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:14px;font-weight:700}
+.exnav{display:flex;gap:8px;margin-top:12px}
+.exnav button{flex:1;padding:14px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-weight:800}
+.exnav button.fl{flex:none;width:58px}
+.exnav button.fl.on{background:#4a3410;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:14px}
+.grid button{aspect-ratio:1;border-radius:9px;background:var(--card2);border:2px solid var(--line);font-size:12px;font-weight:800;position:relative}
+.grid button.a{background:#1e4f8a;border-color:#3d7fd0}
+.grid button.cur{outline:2px solid #fff;outline-offset:1px}
+.grid button.f:after{content:"🚩";position:absolute;top:-8px;right:-6px;font-size:11px}
+.submit{display:block;width:100%;margin-top:14px;padding:16px;border-radius:16px;font-weight:800;font-size:17px;background:linear-gradient(135deg,#2bd47d,#16a5a5)}
+/* results */
+.ringw{display:flex;align-items:center;gap:18px;margin:10px 0 16px}
+.ring{width:130px;height:130px;flex:none}
+.bars .b{margin:8px 0}
+.bars .bl{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px}
+.bars .bt{height:9px;border-radius:5px;background:#0a0f17;overflow:hidden}
+.bars .bf{height:100%;border-radius:5px}
+.seg{display:flex;background:var(--card2);border-radius:12px;padding:3px;margin:12px 0}
+.seg button{flex:1;padding:9px;border-radius:10px;background:none;font-weight:700;color:var(--mut)}
+.seg button.on{background:#2a3a52;color:var(--tx)}
+.rv{margin-top:10px}
+.rv .qtext{font-size:15px}
+.rv .ya{color:var(--bad);font-weight:700;font-size:14px;margin-top:8px}
+.rv .ca{color:var(--good);font-weight:700;font-size:14px}
+.rv .ex{color:var(--mut);font-size:13.5px;margin-top:6px}
+/* stats */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.tile b{display:block;font-size:21px}
+.tile span{font-size:11.5px;color:var(--mut)}
+h2{font-size:16px;margin:20px 0 8px}
+.evoline{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}
+.evoline div{width:31%;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center;padding:6px 2px;font-size:11px;color:var(--mut)}
+.evoline div svg{width:64px;height:64px}
+.evoline .lock svg{filter:brightness(0) drop-shadow(0 0 4px #6cc6ff66)}
+.evoline .cur{border-color:var(--form);color:var(--tx)}
+.list .it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:13.5px}
+.list .it .m{color:var(--bad);font-weight:800;float:right;margin-left:8px}
+.rowbtn{display:flex;gap:8px}
+.rowbtn button{flex:1}
+.danger{background:#3a1820!important;border-color:#6a2430!important}
+.endscore{font-size:54px;font-weight:900;text-align:center;margin-top:4px}
+.endxp{text-align:center;color:var(--gold);font-weight:800;font-size:20px}
+.endbonus{text-align:center;color:#ffd98a;font-weight:700;margin-top:4px}
+.rays,.glowring,.shock,.ering,.spark,.cmp,.evolved,.evname{pointer-events:none}
+</style>
+</head>
+<body>
+<section class="view" id="v-home">
+  <div class="top"><div><h1>Study Master</h1><div class="sub">Adv. Magnet Bio · Units 5–6</div></div></div>
+  <div class="stage"><div class="pedestal"></div><div class="bud idle" id="hbud"></div></div>
+  <div class="formname" id="hname"></div><div class="formdesc" id="hdesc"></div>
+  <div class="lvrow"><span>Level <b id="hlv"></b></span><span id="hxp"></span></div>
+  <div class="xpbar"><div class="xpfill" id="hfill"></div></div>
+  <div class="nextevo" id="nextevo"></div>
+  <button class="big pulse" id="trainbtn">▶ Train · 10 questions</button>
+  <button class="sec" id="exambtn"></button>
+  <div class="note">Every right answer feeds your buddy XP. Streaks multiply it (up to ×4), and every 5 in a row drops a bonus. Harder kinds pay more: 🧮 math 15 · 🖼️ diagrams 12 · regular 10.</div>
+</section>
+<section class="view" id="v-stats"><div id="stbody"></div></section>
+<section class="view" id="v-round">
+  <div class="hud"><div class="hudrow"><button class="quit" id="quitr">✕</button><div class="minibud" id="mbud"></div>
+    <div class="hudmid"><div class="lvrow"><span>Lv <b id="rlv"></b></span><span id="rxp"></span></div><div class="xpbar"><div class="xpfill" id="rfill"></div></div></div>
+    <div class="streak" id="streak"></div></div><div class="glowbar" id="glow"></div></div>
+  <div class="dots" id="dots"></div>
+  <div class="card" id="qcard"></div>
+</section>
+<section class="view" id="v-exam">
+  <div class="exhead"><div><h1>Practice Exam</h1><div class="t" id="extime">⏱ 0:00</div></div><button class="small" id="exsave">Save &amp; exit</button></div>
+  <div id="exbody"></div>
+</section>
+<section class="view" id="v-examres"><div id="exres"></div></section>
+<nav id="tabs"><button data-v="home"><b>🧪</b>Train</button><button data-v="stats"><b>📊</b>Stats</button></nav>
+<div id="vign"></div><div id="banner"></div><div id="lost"></div><div id="ovl"></div><div id="white"></div><canvas id="cf"></canvas>
+<script>
+const APP_VERSION="1.0.0";
+// ===== TOPICS =====
+const TAGS = {
+  ENZ:  {name:"Enzymes", unit:5, icon:"🔑"},
+  RESP: {name:"Cellular Respiration", unit:5, icon:"⚡"},
+  FERM: {name:"Fermentation", unit:5, icon:"🍞"},
+  PHOTO:{name:"Photosynthesis", unit:5, icon:"🌿"},
+  STEM: {name:"Reproduction & Stem Cells", unit:6, icon:"🌱"},
+  CHROM:{name:"Chromosome Structure", unit:6, icon:"🧬"},
+  CYCLE:{name:"The Cell Cycle", unit:6, icon:"🔄"},
+  MITO: {name:"Mitosis", unit:6, icon:"➗"},
+  REG:  {name:"Regulation & Cancer", unit:6, icon:"🚦"},
+  MEIO: {name:"Meiosis & Fertilization", unit:6, icon:"🎲"},
+  ABN:  {name:"Chromosomal Differences", unit:6, icon:"🔬"}
+};
+
+// ===== MODEL ANSWERS (study guide) =====
+const REVIEW = {
+"5.1":{q:"Analogy for activation energy; how an enzyme affects it.",a:`<b>Activation energy</b> = the energy you have to put in to get a reaction <i>started</i>, even if the reaction releases energy overall.<br><br><b>Analogy:</b> pushing a boulder over a hill so it can roll down the other side. It ends up lower (releases energy), but you still have to shove it up the hump first.<br><br>An <b>enzyme</b> is like digging a tunnel through the hill: the hump gets <b>lower</b>, so the reaction starts much more easily and happens <b>faster</b>. The starting and ending heights don't change, so the enzyme does <b>not</b> change how much energy the reaction releases overall.`},
+"5.2":{q:"What does it mean that an enzyme is a catalyst?",a:`A <b>catalyst</b> speeds up a chemical reaction by <b>lowering its activation energy</b>, and it is <b>not used up or permanently changed</b> by the reaction. So one enzyme can be reused over and over.<br><br>It can't make an impossible reaction happen, and it doesn't change the products or the overall energy released. It just gets there faster. Enzymes are biological catalysts, mostly <b>proteins</b>.<br><br><i>Fun fact:</i> a few catalysts in cells are made of RNA (“ribozymes”), but for class, enzymes = proteins.`},
+"5.3":{q:"Sketch an enzyme-catalyzed reaction (substrate, enzyme, product, active site).",a:`1. The <b>substrate</b> fits into the <b>active site</b> (the pocket on the enzyme).<br>2. Together they form the <b>enzyme–substrate complex</b>.<br>3. The reaction happens, and the <b>products</b> are released.<br>4. The <b>enzyme</b> comes out unchanged, ready for another substrate.<br><br>Ex: sucrase + sucrose → glucose + fructose (breaking down), or two small substrates joined into one product (building up).`},
+"5.4":{q:"Competitive vs. non-competitive inhibitors.",a:`<b>Competitive inhibitor:</b> looks like the substrate and binds the <b>active site</b>, blocking the substrate. Adding <b>lots more substrate</b> can outcompete it and bring the rate back up.<br><br><b>Non-competitive inhibitor:</b> binds a different spot, the <b>allosteric site</b>, which <b>changes the shape of the active site</b> so the substrate no longer fits well. Adding more substrate <b>doesn't</b> fix it.<br><br><b>One sentence:</b> both slow the reaction by keeping substrate from binding properly, but competitive inhibitors bind the active site while non-competitive inhibitors bind elsewhere and reshape the active site.`},
+"5.5":{q:"Lock-and-key vs. induced fit.",a:`Both explain <b>specificity</b>: each enzyme works on one specific substrate (or a few) because of the shape of its active site.<br><br><b>Lock-and-key:</b> the active site is <b>rigid</b> and already exactly the right shape, like a key in a lock.<br><b>Induced fit:</b> the active site is <b>flexible</b>. It's close to the right shape, then <b>changes shape slightly as the substrate binds</b> to grip it more tightly (like a glove molding to a hand).<br><br>Induced fit is the more accurate, currently accepted model.`},
+"5.6":{q:"How enzymes work + energy diagram with and without enzyme.",a:`Graph: y-axis = <b>energy</b>, x-axis = <b>reaction progress</b>.<br>• Reactants start at one level, products end at another (lower if energy is released).<br>• The <b>hump</b> between them is the activation energy.<br>• With an enzyme, the hump is <b>much lower</b>.<br>• The reactant and product levels are the <b>same</b> with or without the enzyme, so the overall energy change doesn't change.<br><br>Enzymes lower the hump by holding substrates in the right orientation and putting stress on their bonds in the active site.`},
+"5.7":{q:"Acidic vs. basic; what is a buffer?",a:`pH measures <b>H⁺ ion concentration</b> on a 0–14 scale.<br>• <b>Acidic</b> (pH &lt; 7): more <b>H⁺</b> than OH⁻.<br>• <b>Neutral</b> (pH 7): equal amounts.<br>• <b>Basic / alkaline</b> (pH &gt; 7): more <b>OH⁻</b> than H⁺.<br><br>Each pH step is a <b>10× change</b> in H⁺. pH 3 has 10² = <b>100×</b> more H⁺ than pH 5. <i>Trap:</i> it's not 2×.<br><br>A <b>buffer</b> <b>resists changes in pH</b> by taking up or releasing H⁺ (ex: bicarbonate in blood keeps it near 7.4).`},
+"5.8":{q:"Variables that affect enzyme reaction rate.",a:`• <b>Temperature:</b> rate rises toward the <b>optimum</b> (≈37 °C for human enzymes) because molecules collide more. Past the optimum the rate <b>drops sharply</b> because the enzyme <b>denatures</b>. Cold = slow, but not denatured.<br>• <b>pH:</b> each enzyme has an optimum pH (pepsin ≈ 2 in the stomach, trypsin ≈ 8 in the small intestine). Far from it, the enzyme denatures.<br>• <b>Substrate concentration:</b> rate rises, then <b>levels off</b> when every active site is busy (<b>saturation</b>).<br>• <b>Enzyme concentration:</b> more enzyme = more active sites = faster, if there's plenty of substrate.<br>• <b>Inhibitors:</b> competitive and non-competitive inhibitors lower the rate.`},
+"5.9":{q:"What is denaturation and why does it matter for enzymes?",a:`A <b>denatured</b> protein has <b>lost its 3-D shape</b> because the bonds holding its folds broke (from high heat, extreme pH, salts, etc.). The amino acid sequence is still there, but the folding is wrecked.<br><br>For enzymes, <b>shape = function</b>. If the <b>active site</b> loses its shape, the substrate can't bind, so the enzyme stops working. Denaturation is often <b>permanent</b> (think of a cooked egg white).`},
+"5.10":{q:"Purpose and overall equation of cellular respiration.",a:`<b>Purpose:</b> transfer the chemical energy stored in <b>glucose</b> into <b>ATP</b>, the energy currency cells can actually spend.<br><br><b>C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ATP (energy)</b><br>Reactants: glucose + oxygen. Products: carbon dioxide + water + ATP.<br><br>It happens in nearly all eukaryotic cells (plants too!), mostly in the <b>mitochondria</b>.`},
+"5.11":{q:"Aerobic vs. anaerobic: steps, inputs/outputs, locations.",a:`<b>Aerobic (with O₂), 3 main stages:</b><br>1. <b>Glycolysis</b> (cytoplasm): glucose → 2 pyruvate. Net <b>2 ATP</b> and 2 NADH. No O₂ needed.<br>&nbsp;&nbsp;↳ <b>Pyruvate oxidation</b> (matrix): pyruvate → <b>acetyl-CoA</b> + CO₂ + NADH.<br>2. <b>Krebs cycle</b> (mitochondrial matrix): acetyl-CoA broken down fully → CO₂, <b>2 ATP</b>, lots of NADH + FADH₂.<br>3. <b>Electron transport chain + chemiosmosis</b> (inner mitochondrial membrane): NADH/FADH₂ drop off electrons → H⁺ gradient → ATP synthase makes <b>~32–34 ATP</b>. <b>O₂</b> is the final electron acceptor → H₂O.<br>Total ≈ <b>36–38 ATP</b> per glucose.<br><br><b>Anaerobic (no O₂):</b> glycolysis + <b>fermentation</b>, all in the <b>cytoplasm</b>. Only <b>2 ATP</b> per glucose.<br><br><i>Fun fact:</i> newer measurements put the real aerobic total closer to ~30–32 ATP. Use your class number on the test.`},
+"5.12":{q:"Why do the first two stages make so little ATP?",a:`Glycolysis and the Krebs cycle only make <b>2 ATP each</b>. That's because most of glucose's energy isn't put into ATP there. It's loaded onto <b>electron carriers</b>: <b>NADH</b> and <b>FADH₂</b> (like charged batteries).<br><br>Those carriers deliver their high-energy electrons to the <b>electron transport chain</b>, where the energy is “cashed in” to make the big ATP payout (~32–34) through <b>oxidative phosphorylation</b>.`},
+"5.13":{q:"Sketch the electron transport chain.",a:`1. <b>NADH and FADH₂</b> hand electrons to proteins embedded in the <b>inner mitochondrial membrane</b>.<br>2. Electrons are passed protein to protein. The energy they release is used to <b>pump H⁺</b> from the <b>matrix</b> into the <b>intermembrane space</b>, building a high concentration there (a gradient).<br>3. At the end, <b>O₂ accepts the electrons</b> (plus H⁺) → <b>H₂O</b>. No O₂ = chain backs up and stops.<br>4. H⁺ flows back <b>down its gradient</b> into the matrix through <b>ATP synthase</b>, which spins and makes ADP + P → <b>ATP</b>. This H⁺-powered ATP making is <b>chemiosmosis</b>.`},
+"5.14":{q:"Structure of a mitochondrion; why 'powerhouse'?",a:`From outside in:<br>• <b>Outer membrane</b>: smooth outer boundary<br>• <b>Intermembrane space</b>: where H⁺ gets pumped and builds up<br>• <b>Inner membrane</b>: folded into <b>cristae</b> for more surface area. Holds the ETC + ATP synthase.<br>• <b>Matrix</b>: inner fluid. Pyruvate oxidation + Krebs cycle happen here.<br><br>It's the “powerhouse” because it makes <b>most of the cell's ATP</b> (the ETC/ATP synthase step).`},
+"5.15":{q:"Yeast fermentation vs. animal fermentation.",a:`Both start with glycolysis (glucose → 2 pyruvate + 2 ATP + 2 NADH), then convert pyruvate so <b>NADH → NAD⁺</b>.<br><br><b>Yeast = alcoholic fermentation:</b> pyruvate → <b>ethanol + CO₂</b>. The CO₂ makes bread rise; the ethanol is in beer and wine.<br><b>Animal muscle cells = lactic acid fermentation:</b> pyruvate → <b>lactate</b> (lactic acid). <b>No CO₂</b>. Happens during hard exercise when O₂ runs short.<br><br>Fermentation itself makes <b>0 extra ATP</b>. The only ATP is the 2 from glycolysis.`},
+"5.16":{q:"Why is fermentation important?",a:`Glycolysis needs <b>NAD⁺</b> to accept electrons. Without O₂, the ETC stops, so NADH piles up and NAD⁺ runs out, and glycolysis would stop too.<br><br>Fermentation <b>recycles NADH back into NAD⁺</b>, so glycolysis can keep running and making its <b>2 ATP</b> per glucose with no oxygen. That's small, but it keeps the cell alive.`},
+"5.17":{q:"Purpose and overall equation of photosynthesis.",a:`<b>Purpose:</b> convert <b>light energy → chemical energy</b> stored in glucose. It happens in <b>chloroplasts</b> (plants, algae).<br><br><b>6 CO₂ + 6 H₂O + light → C₆H₁₂O₆ + 6 O₂</b><br>Reactants: carbon dioxide, water, light. Products: glucose, oxygen.`},
+"5.18":{q:"Light-dependent vs. light-independent reactions.",a:`<b>Light-dependent reactions</b>: <b>thylakoid membranes</b> (stacks = <b>grana</b>).<br>• <b>Chlorophyll</b> in the <b>photosystems</b> absorbs light → energized electrons.<br>• <b>Water is split</b> to replace those electrons → <b>O₂ released</b> (that's where the O₂ comes from!) + H⁺.<br>• An ETC pumps H⁺ <b>into the thylakoid space</b>. H⁺ flows out through <b>ATP synthase</b> → <b>ATP</b>.<br>• NADP⁺ picks up electrons → <b>NADPH</b>.<br><br><b>Light-independent reactions (Calvin cycle)</b>: <b>stroma</b>.<br>• Uses the <b>ATP + NADPH</b> from the light reactions.<br>• <b>Carbon fixation</b>: CO₂ from the air is attached to an organic molecule and built into sugar (G3P → glucose).<br>• Sends <b>ADP + NADP⁺</b> back to the light reactions to be recharged.<br>“Light-independent” doesn't mean it runs in the dark for long. Without light, ATP/NADPH run out and it stops.`},
+"5.19":{q:"How do photosynthesis and respiration relate?",a:`They're opposites that feed each other: the <b>products of one are the reactants of the other</b>.<br>Photosynthesis: CO₂ + H₂O + light → glucose + O₂ (<b>stores</b> energy).<br>Respiration: glucose + O₂ → CO₂ + H₂O + ATP (<b>releases</b> energy).<br><br>Both use an <b>electron transport chain</b> + an <b>H⁺ gradient</b> + <b>ATP synthase</b> (chemiosmosis). Plants do <b>both</b>: photosynthesis in chloroplasts and respiration in mitochondria all the time.`},
+"6.1":{q:"Asexual vs. sexual reproduction + examples.",a:`<b>Asexual:</b> <b>one parent</b>. Offspring are <b>genetically identical</b> (clones), made by mitosis/binary fission. Fast, no mate needed. Ex: bacteria (binary fission), yeast budding, hydra, strawberry runners.<br><br><b>Sexual:</b> <b>two parents</b>. Each makes haploid <b>gametes</b> by meiosis, which fuse in <b>fertilization</b>. Offspring are <b>genetically unique</b>, and that <b>variation</b> helps populations survive change. Ex: humans, most animals, flowering plants.`},
+"6.2":{q:"What is differentiation? Real-life analogy.",a:`<b>Differentiation</b>: an unspecialized cell becomes a <b>specialized cell</b> (nerve, muscle, red blood cell) with a specific structure and job.<br><br>Key: every body cell has the <b>same DNA</b>. Cells differentiate by <b>turning on/off different genes</b>; they don't gain or lose genes.<br><br><b>Analogy:</b> every new hire at a hospital gets the same full employee handbook (same DNA), but over training one becomes a surgeon and another a nurse because they use different chapters (different genes expressed).`},
+"6.3":{q:"Stem cells: adult vs. embryonic.",a:`<b>Stem cell</b>: an <b>unspecialized</b> cell that can (1) divide by <b>mitosis</b> to make more of itself (self-renew) and (2) <b>differentiate</b> into specialized cells.<br><br><b>Embryonic stem cells:</b> from an early embryo. Can become <b>any</b> cell type (pluripotent).<br><b>Adult stem cells:</b> found in tissues like <b>bone marrow</b> and skin. Can only become a <b>limited</b> range of related cells (ex: blood cells). Used to repair and replace tissue.<br><b>Similar:</b> both unspecialized, both self-renew, both can differentiate.`},
+"6.4":{q:"Chromatin vs. chromatid vs. chromosome vs. sister chromatids.",a:`• <b>Chromatin</b>: DNA loosely wrapped around histones, like a tangle of thread. This is how DNA looks during <b>interphase</b>.<br>• <b>Chromosome</b>: one long DNA molecule, condensed into a visible structure during division. Before S phase it's a single rod (<b>1 chromatid</b>). After S phase it's the familiar X shape.<br>• <b>Chromatid</b>: one copy of a replicated chromosome (one arm-pair of the X).<br>• <b>Sister chromatids</b>: the <b>two identical copies</b> made in S phase, joined at the <b>centromere</b>. Together they still count as <b>one chromosome</b>.<br><br><b>Counting rule:</b> count centromeres to get chromosomes. Count arms-pairs to get chromatids.`},
+"6.5":{q:"Human chromosome numbers.",a:`<b>23 pairs = 46 chromosomes</b> in a body (somatic) cell.<br>• <b>22 pairs (44) autosomes</b>: same in males and females<br>• <b>1 pair (2) sex chromosomes</b>: <b>XX</b> = female, <b>XY</b> = male<br>One of each pair comes from mom, one from dad (<b>homologous chromosomes</b>). Gametes have <b>23</b> (one of each).`},
+"6.6":{q:"What are histones and why are they important?",a:`<b>Histones</b> are <b>proteins</b> that DNA wraps around, like thread around spools.<br>• They <b>package</b> ~2 meters of DNA so it fits inside a tiny nucleus without tangling.<br>• They let chromatin <b>condense into chromosomes</b> for division so it can be moved neatly.<br>• How tightly DNA is wrapped also controls which genes can be read.`},
+"6.7":{q:"Label the cell cycle.",a:`<b>Interphase</b> (most of the cycle, ~90%):<br>• <b>G1</b>: cell <b>grows</b>, makes proteins/organelles, does its normal job. Chromosomes = 1 chromatid each.<br>• <b>S</b>: <b>DNA replication</b>. Each chromosome becomes 2 sister chromatids.<br>• <b>G2</b>: more growth and prep for division (makes the proteins needed for mitosis).<br><b>M phase</b> (shortest): <b>mitosis</b> (prophase → metaphase → anaphase → telophase) then <b>cytokinesis</b>.<br><b>G0</b>: a resting exit from G1 for cells not dividing (neurons, many muscle cells).<br><br>How long it takes <b>depends on the cell type</b> (some divide in hours, some basically never).`},
+"6.8":{q:"G1 vs G2, Interphase vs G0, Mitosis vs Cytokinesis.",a:`<b>a.</b> G1 and G2 are both growth/prep “gap” phases of interphase, but G1 comes <b>before</b> DNA is copied (1 chromatid per chromosome) while G2 comes <b>after</b> S (2 chromatids, double the DNA) and gets ready for mitosis.<br><br><b>b.</b> In both interphase and G0 the cell isn't dividing and does its normal functions, but interphase cells are actively <b>preparing to divide</b> while G0 cells have <b>left the cycle</b> and are resting (some can re-enter, some like neurons usually don't).<br><br><b>c.</b> Both are parts of M phase that split one cell into two, but <b>mitosis divides the nucleus</b> (chromosomes) while <b>cytokinesis divides the cytoplasm</b> (cleavage furrow/contractile ring in animals, cell plate in plants).`},
+"6.9":{q:"Sketch mitosis of a 2n = 8 cell (after S phase).",a:`Start: <b>8 chromosomes</b> (4 red paternal + 4 green maternal), each an X of 2 sister chromatids → <b>16 chromatids</b>.<br>• <b>Prophase:</b> chromatin condenses into visible X's, nuclear envelope breaks down, spindle fibers grow from <b>centrosomes</b>.<br>• <b>Metaphase:</b> all 8 X's line up <b>single file</b> in the middle. Spindle attached at each <b>centromere</b>. Homologs do <b>not</b> pair up!<br>• <b>Anaphase:</b> sister chromatids separate → <b>16</b> single-chromatid chromosomes, 8 moving to each pole.<br>• <b>Telophase:</b> nuclear envelopes reform, chromosomes decondense.<br>• <b>Cytokinesis:</b> cleavage furrow pinches → <b>2 diploid daughter cells</b>, each with 8 chromosomes (4 red + 4 green), 1 chromatid each, <b>identical</b> to the parent.`},
+"6.10":{q:"How is the cell cycle regulated?",a:`<b>Checkpoints</b> act like quality-control stops:<br>• <b>G1 checkpoint</b>: the main go/no-go. Is the cell big enough? Enough nutrients? <b>Growth factor</b> signals? DNA undamaged? If not → G0 or repair.<br>• <b>G2 checkpoint</b>: was <b>all the DNA replicated</b>, and correctly?<br>• <b>M (spindle) checkpoint</b>: are <b>all chromosomes attached to spindle fibers</b> before anaphase?<br><br>• <b>Cyclins</b>: proteins whose levels <b>rise and fall</b> to push the cell to the next phase.<br>• <b>Growth factors</b>: outside signals telling a cell to divide.<br>• <b>Contact inhibition</b>: normal cells stop dividing when they touch neighbors.<br>• <b>Apoptosis</b>: programmed cell death if damage can't be fixed.`},
+"6.11":{q:"What is cancer and how does it relate to the cell cycle?",a:`<b>Cancer</b> = <b>uncontrolled cell division</b>, caused by <b>mutations</b> in the genes that control the cell cycle. Cancer cells ignore checkpoints, growth factor signals, contact inhibition and apoptosis → they pile up into <b>tumors</b> (and can spread).<br><br>• <b>Proto-oncogenes</b>: normal genes that <b>promote division</b> (gas pedal). Mutated → <b>oncogenes</b> = gas pedal <b>stuck down</b>.<br>• <b>Tumor suppressor genes</b>: normally <b>slow/stop division</b> or trigger apoptosis (brakes, ex: p53). Mutated → <b>brakes fail</b>.<br>Usually several mutations are needed.`},
+"6.12":{q:"Haploid vs diploid; relation to gametes and somatic cells.",a:`<b>Diploid (2n)</b>: <b>two</b> complete sets of chromosomes, one from each parent. <b>Somatic</b> (body) cells. Human 2n = <b>46</b>.<br><b>Haploid (n)</b>: <b>one</b> set. <b>Gametes</b> (sperm and egg). Human n = <b>23</b>.<br><br>Haploid sperm + haploid egg → diploid <b>zygote</b> (23 + 23 = 46).<br><i>Trap:</i> a cell after meiosis I is already haploid, even though each chromosome still has 2 chromatids.`},
+"6.13":{q:"T-chart: Mitosis only / Both / Meiosis only.",a:`<b>Mitosis only:</b> 1 division → <b>2</b> cells · diploid → <b>diploid</b> · daughter cells <b>identical</b> · for growth, repair, asexual reproduction · somatic cells · homologs don't pair · sister chromatids split in anaphase.<br><br><b>Both:</b> DNA replicated <b>once</b> beforehand (S phase) · prophase/metaphase/anaphase/telophase stages · spindle fibers · nuclear envelope breaks down · cytokinesis · eukaryotic cells.<br><br><b>Meiosis only:</b> <b>2</b> divisions → <b>4</b> cells · diploid → <b>haploid</b> · cells <b>genetically different</b> · makes <b>gametes</b> in ovaries/testes · homologs pair as <b>tetrads</b> · <b>crossing over</b> in prophase I · homologs split in <b>anaphase I</b>, sister chromatids in <b>anaphase II</b>.`},
+"6.14":{q:"Why does meiosis matter for fertilization?",a:`Fertilization <b>adds</b> two gametes together. If gametes were made by <b>mitosis</b> they'd be diploid (46), and the zygote would have <b>92</b>. The number would double every generation.<br><br><b>Meiosis halves</b> the number (46 → 23), so 23 + 23 = <b>46</b> and the species' chromosome number stays constant.`},
+"6.15":{q:"Genetic relationship of daughter cells to parent: mitosis vs. meiosis.",a:`<b>Mitosis:</b> daughter cells are <b>genetically identical</b> to the parent and to each other (same number and same DNA).<br><b>Meiosis:</b> daughter cells have <b>half</b> the chromosomes and are <b>genetically different</b> from the parent and from each other, thanks to <b>crossing over</b> and the random way homologous pairs line up in metaphase I.`},
+"6.16":{q:"Crossing over: when, what, why.",a:`<b>When:</b> <b>prophase I</b> of meiosis.<br><b>What:</b> homologous chromosomes pair up tightly (a <b>tetrad</b> = 4 chromatids), and <b>non-sister chromatids exchange segments</b> of DNA.<br><b>Why:</b> it causes <b>genetic recombination</b>, making chromosomes with new mixes of mom's and dad's alleles → more <b>genetic variation</b> in offspring.`},
+"6.17":{q:"What is nondisjunction?",a:`<b>Nondisjunction</b> = chromosomes <b>fail to separate</b> properly during meiosis.<br>• In <b>anaphase I</b>: a homologous pair goes to the same side → <b>all 4</b> gametes abnormal (two n+1, two n−1).<br>• In <b>anaphase II</b>: sister chromatids don't split → 2 normal gametes, one n+1, one n−1.<br>If an abnormal gamete is fertilized → zygote with <b>aneuploidy</b>: <b>trisomy</b> (2n+1 = 47) or <b>monosomy</b> (2n−1 = 45).`},
+"6.18":{q:"Polyploid vs. aneuploid.",a:`<b>Polyploid</b>: extra <b>complete sets</b> of chromosomes (3n, 4n…). Common and often useful in <b>plants</b> (wheat, strawberries, bananas). Almost always lethal in humans.<br><b>Aneuploid</b>: an abnormal number of <b>one or a few</b> chromosomes: one extra (trisomy, 2n+1) or one missing (monosomy, 2n−1). Ex: Down syndrome.`},
+"6.19":{q:"What is a karyotype and what is it useful for?",a:`A <b>karyotype</b> is a picture of a cell's chromosomes <b>arranged in homologous pairs</b>, ordered by size (biggest = #1), centromere position and banding. It's made from cells in <b>metaphase</b>, when chromosomes are most condensed.<br><br><b>Uses:</b> detecting <b>aneuploidy</b> (extra or missing chromosomes), large chromosome changes, and <b>sex</b> (XX vs XY), for example in prenatal testing. It can <b>not</b> show small gene mutations.<br><b>To read one:</b> count the total, check pair 21, then look at the last (sex) pair.`},
+"6.20":{q:"Common chromosomal differences.",a:`<b>Autosomal:</b><br>• <b>Down syndrome = trisomy 21</b> (47 chromosomes): intellectual disability, distinctive facial features, low muscle tone, higher heart-defect risk. Risk rises with maternal age.<br><br><b>Sex chromosome:</b><br>• <b>Turner syndrome = 45, X</b> (one X, no partner; a <b>monosomy</b>): <b>female</b>, short stature, usually infertile (ovaries underdeveloped), sometimes webbed neck.<br>• <b>Klinefelter syndrome = 47, XXY</b>: <b>male</b>, often tall, small testes, usually infertile, may have some breast development.<br>Rule: any <b>Y</b> → male.`}
+};
+
+// ===== MCQ BANK: [tag, review#, question, CORRECT, w1, w2, w3, w4, explanation] =====
+const BANK = [
+// ---- ENZYMES ----
+["ENZ","5.2","Calling an enzyme a “catalyst” means it…","speeds up a reaction without being used up by it","supplies the energy a reaction needs in order to occur","is used up during the reaction and must be remade","changes which products a reaction ends up making","lets reactions happen that are otherwise impossible","Catalysts lower activation energy and come out unchanged, so they get reused. They don't supply energy or change the products."],
+["ENZ","5.1","An enzyme speeds up a reaction mainly by…","lowering the activation energy needed to start it","raising the temperature of the substrate it binds","increasing the total energy the reaction releases","adding extra free energy to the reaction's products","raising the energy level of the reactants first","Enzymes lower the hump (activation energy). They don't heat things up or change the overall energy released."],
+["ENZ","5.6","On an energy diagram, adding an enzyme to a reaction changes…","only the height of the hump between reactants and products","both the hump and the energy level of the final products","the energy level of the reactants, but not the products","the overall energy difference between reactants and products","nothing, because enzymes only change a reaction's direction","Only the activation-energy hump drops. Reactant and product energy levels (and the overall energy change) are identical with or without the enzyme."],
+["ENZ","5.3","The region of an enzyme where the substrate binds is the…","active site","allosteric site","centromere","binding complex","catalyst pocket","The substrate binds the active site. The allosteric site is where non-competitive inhibitors bind."],
+["ENZ","5.3","While a substrate is held in an enzyme's active site, the two together are called the…","enzyme–substrate complex","enzyme–product complex","allosteric–inhibitor complex","activation-energy complex","inhibitor complex","Substrate + enzyme bound together = enzyme–substrate complex. Products are released afterward."],
+["ENZ","5.4","A competitive inhibitor slows an enzyme by…","occupying the active site so the substrate can't bind","binding the allosteric site and reshaping the active site","breaking the bonds that hold the enzyme's 3-D shape","binding to the substrate so it no longer fits the enzyme","cutting the enzyme's chain of amino acids into pieces","Competitive inhibitors resemble the substrate and compete for the active site itself."],
+["ENZ","5.4","Adding a large excess of substrate can overcome the effect of…","a competitive inhibitor, since substrate outcompetes it for the active site","a non-competitive inhibitor, since substrate pushes it off the allosteric site","both kinds of inhibitor, since extra substrate dilutes any inhibitor","neither kind of inhibitor, since inhibitor binding is always permanent","a non-competitive inhibitor, since it can bind only when substrate is low","Lots of substrate wins the competition for the active site. A non-competitive inhibitor changes the active site's shape, so more substrate doesn't help."],
+["ENZ","5.4","A non-competitive inhibitor binds to…","an allosteric site, changing the active site's shape","the active site, blocking the substrate from entering","the substrate, changing the substrate's shape instead","the products, keeping them from leaving the enzyme","the active site, but only once the substrate has left","Non-competitive = binds elsewhere (allosteric site) and distorts the active site."],
+["ENZ","5.5","Which statement best describes the induced fit model?","The active site shifts shape as the substrate binds, gripping it tighter","The active site is rigid and fits only a substrate of exactly its shape","The substrate is changed into product before it reaches the active site","The enzyme can fit any substrate by reshaping to match whatever binds","An inhibitor binds first and induces the active site to accept substrate","Induced fit: the active site is flexible and molds slightly around the correct substrate. Lock-and-key says the site is rigid."],
+["ENZ","5.5","The lock-and-key and induced fit models both agree that…","an enzyme is specific to a substrate that fits its active site","the active site is rigid and never changes its shape at all","the substrate changes its shape to fit a rigid active site","one enzyme can bind many unrelated substrates equally well","the active site molds itself to any molecule that touches it","Both models explain specificity. They differ only in whether the active site is rigid or flexible."],
+["ENZ","5.7","Compared to a solution at pH 5, a solution at pH 3 has…","100 times more H⁺ ions","2 times more H⁺ ions","10 times more H⁺ ions","100 times more OH⁻ ions","20 times fewer H⁺ ions","Each pH unit is 10×. Two units = 10 × 10 = 100×, and the lower pH has more H⁺."],
+["ENZ","5.7","A buffer is a substance that…","resists changes in pH by taking up or releasing H⁺","lowers the pH of a solution by releasing extra OH⁻","holds the pH of any solution at exactly 7 at all times","speeds up reactions by lowering their activation energy","denatures enzymes by shifting the pH near the active site","Buffers soak up or release H⁺ to keep pH steady (ex: bicarbonate in blood)."],
+["ENZ","5.7","A basic solution has…","more OH⁻ than H⁺ ions, with a pH above 7","more H⁺ than OH⁻ ions, with a pH above 7","more OH⁻ than H⁺ ions, with a pH below 7","more H⁺ than OH⁻ ions, with a pH below 7","equal H⁺ and OH⁻ ions, with a pH above 7","Basic = more OH⁻ (fewer H⁺), pH greater than 7."],
+["ENZ","5.8","As temperature rises past an enzyme's optimum, its reaction rate…","drops sharply because the enzyme starts to denature","keeps rising because molecules collide more often","levels off because every active site is now full","drops slowly because the substrate gets used up","stays the same because enzymes are unaffected by heat","Past the optimum, heat breaks the bonds holding the enzyme's shape, so the active site deforms and the rate crashes."],
+["ENZ","5.8","With the amount of enzyme held constant, increasing substrate concentration makes the rate…","rise, then level off once the active sites are saturated","rise steadily forever as more substrate keeps being added","fall, since the extra substrate clogs up the active sites","stay constant, because only enzyme amount sets the rate","rise, then fall sharply as the enzyme begins to denature","More substrate = more collisions until every active site is busy. Then the rate plateaus (saturation)."],
+["ENZ","5.8","Pepsin works in the stomach (pH ≈ 2). Placing pepsin in a solution at pH 8 would most likely…","slow or stop it, since pH 8 is far from its optimum","speed it up, since enzymes work best at neutral pH","have no effect, since pH changes only the substrate","speed it up, since basic conditions lower activation energy","slow it briefly, until pepsin adapts its optimum to pH 8","Each enzyme has its own optimum pH. Far from it, the enzyme loses shape. NOT all enzymes work best at pH 7."],
+["ENZ","5.9","When an enzyme is denatured, what has been lost?","its 3-D shape, including the shape of its active site","its amino acid sequence, which gets cut into pieces","its substrate, which is released from the active site","its ability to be made by the cell's ribosomes","its allosteric site, while the active site stays intact","Denaturing unfolds the protein. The sequence is still there, but the shape (and active site) is wrecked."],
+["ENZ","5.2","Most enzymes are made of…","proteins","carbohydrates","lipids","phospholipids","simple sugars","Enzymes are (almost all) proteins. Their folded shape forms the active site."],
+["ENZ","5.6","Which statement is true of ALL enzymes?","They reduce the energy that must be put in to start a reaction","They work best at neutral pH and around room temperature","They keep speeding up as temperature rises, without any limit","They are used up once the reaction they catalyze is finished","They make the reactions they speed up release more energy","Every enzyme lowers activation energy. Optimum pH/temperature differ from enzyme to enzyme, and high heat denatures them."],
+["ENZ","5.8","If substrate is plentiful, doubling the amount of enzyme will most likely…","increase the rate, since more active sites are available","decrease the rate, since the enzymes compete for substrate","leave the rate unchanged, since only substrate sets the rate","denature some enzymes, since crowding changes their shape","change the products, since more enzyme shifts the reaction","More enzyme = more active sites working at once → faster (as long as substrate isn't limiting)."],
+["ENZ","5.8","Most human enzymes have an optimum temperature close to…","37 °C","25 °C","0 °C","60 °C","100 °C","Human enzymes work best near body temperature, about 37 °C."],
+["ENZ","5.1","A reaction releases energy overall but still won't start on its own at body temperature. The best explanation is that…","its activation energy is too high to get it started","its products contain more energy than its reactants","it needs an enzyme to supply the energy it releases","its reactants have too little energy stored in them","it cannot release energy without first being denatured","Even energy-releasing reactions have an activation-energy hump. Enzymes lower it so the reaction can get going."],
+// ---- RESPIRATION ----
+["RESP","5.10","The overall reactants of aerobic cellular respiration are…","glucose and oxygen","carbon dioxide and water","glucose and water","oxygen and carbon dioxide","ATP and glucose","C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + ATP."],
+["RESP","5.10","The main purpose of cellular respiration is to…","transfer energy stored in glucose into ATP","turn light energy into chemical energy","build glucose from carbon dioxide and water","break down ATP to release stored oxygen","produce oxygen for the cell's other reactions","Respiration moves glucose's chemical energy into ATP, the cell's usable energy currency."],
+["RESP","5.11","Glycolysis takes place in the…","cytoplasm","mitochondrial matrix","inner mitochondrial membrane","intermembrane space","stroma","Glycolysis happens in the cytoplasm and doesn't need oxygen or mitochondria."],
+["RESP","5.11","Glycolysis splits one glucose into two pyruvate, producing a net of…","2 ATP and 2 NADH","4 ATP and 2 FADH₂","2 ATP and 6 NADH","36 ATP and 2 NADH","2 ATP and 2 NADPH","Net 2 ATP (4 made − 2 invested) and 2 NADH per glucose."],
+["RESP","5.11","The Krebs cycle takes place in the…","mitochondrial matrix","cytoplasm","intermembrane space","inner mitochondrial membrane","outer mitochondrial membrane","The Krebs cycle (and pyruvate oxidation) happen in the matrix, the innermost fluid of the mitochondrion."],
+["RESP","5.11","Before entering the Krebs cycle, each pyruvate is converted into…","acetyl-CoA, releasing CO₂ and making NADH","lactate, which regenerates NAD⁺ from NADH","glucose, using ATP and NADPH to do it","ethanol, releasing CO₂ and making NAD⁺","acetyl-CoA, using up oxygen and FADH₂","Pyruvate oxidation: pyruvate → acetyl-CoA + CO₂, with NAD⁺ → NADH."],
+["RESP","5.12","After the Krebs cycle, only a small part of glucose's energy is in ATP. Most of the usable energy is now held in…","NADH and FADH₂","pyruvate molecules","CO₂ and H₂O","hydrogen ions","NADPH and ADP","The first two stages load energy onto electron carriers (NADH, FADH₂), which power the ETC."],
+["RESP","5.13","In the electron transport chain, oxygen's role is to…","accept electrons at the chain's end, forming water","donate electrons to the first protein in the chain","pump hydrogen ions into the intermembrane space","combine with carbon to form the CO₂ that is exhaled","bind ATP synthase to switch on ATP production","O₂ is the final electron acceptor: it picks up electrons + H⁺ → H₂O. The CO₂ you exhale comes from the Krebs cycle, not from O₂."],
+["RESP","5.13","As electrons move down the electron transport chain, the energy they release is used to…","pump H⁺ from the matrix into the intermembrane space","pump H⁺ from the intermembrane space into the matrix","attach phosphate groups directly onto ADP molecules","split water molecules into oxygen and hydrogen ions","convert pyruvate into acetyl-CoA inside the matrix","Electron energy pumps H⁺ OUT of the matrix into the intermembrane space, building a gradient."],
+["RESP","5.13","ATP synthase makes ATP when…","H⁺ ions flow down their gradient back into the matrix","H⁺ ions are pumped up their gradient into the matrix","electrons from NADH bind directly to the enzyme","oxygen molecules diffuse through it into the matrix","glucose is split in half inside its central channel","Chemiosmosis: H⁺ rushes back through ATP synthase (down its concentration gradient), spinning it to make ATP."],
+["RESP","5.14","The inner mitochondrial membrane is folded into cristae because the folds…","give more surface area for electron transport chains","store extra glucose for times when energy is low","protect the mitochondrial DNA from getting damaged","let the Krebs cycle run inside the membrane itself","slow down how fast oxygen can reach the matrix","More membrane = more ETC proteins and ATP synthases = more ATP."],
+["RESP","5.13","In cellular respiration, the electron transport chain proteins are embedded in the…","inner mitochondrial membrane","outer mitochondrial membrane","mitochondrial matrix","intermembrane space","cell membrane","ETC + ATP synthase sit in the inner membrane (the cristae)."],
+["RESP","5.11","Which stage(s) of cellular respiration can run without oxygen?","Only glycolysis, in the cytoplasm","Only the Krebs cycle, in the matrix","Glycolysis and the Krebs cycle","Only the ETC, in the inner membrane","All three of the stages","Only glycolysis is anaerobic. The Krebs cycle needs the NAD⁺/FAD that the ETC regenerates, so it stops without O₂."],
+["RESP","5.11","Per glucose, aerobic respiration makes about ___ ATP, while glycolysis + fermentation make about ___.","36–38; 2","2; 36–38","4; 2","36–38; 0","18; 2","Aerobic ≈ 36–38 ATP (class number). Anaerobic = just the 2 net ATP from glycolysis."],
+["RESP","5.10","The CO₂ you exhale is released during…","pyruvate oxidation and the Krebs cycle","glycolysis and the electron transport chain","the electron transport chain only","glycolysis and lactic acid fermentation","ATP synthase and chemiosmosis","Carbons leave as CO₂ when pyruvate → acetyl-CoA and during the Krebs cycle."],
+["RESP","5.13","A poison blocks the last protein of the electron transport chain. The most direct result is that…","electron flow stops, so the H⁺ gradient and ATP output collapse","glycolysis stops, since it depends on the ETC to supply glucose","ATP output rises, since electrons build up in the chain","the Krebs cycle speeds up to replace the ATP being lost","oxygen use rises, since oxygen no longer becomes water","If electrons can't reach O₂, the chain backs up, H⁺ pumping stops, and ATP synthase has no gradient to use. (This is how cyanide works.)"],
+["RESP","5.11","The term “anaerobic” describes a process that…","does not require oxygen","requires oxygen","releases oxygen","requires light","does not release energy","An- = without, aerobic = air/oxygen."],
+["RESP","5.12","Most of the ATP made in aerobic respiration comes from…","oxidative phosphorylation","glycolysis in the cytoplasm","the Krebs cycle in the matrix","pyruvate oxidation","lactic acid fermentation","Oxidative phosphorylation (ETC + chemiosmosis) makes ~32–34 of the ~36–38 ATP."],
+["RESP","5.14","Which is the correct order of mitochondrial regions, from outside to inside?","outer membrane → intermembrane space → inner membrane → matrix","outer membrane → inner membrane → intermembrane space → matrix","inner membrane → intermembrane space → outer membrane → matrix","outer membrane → matrix → inner membrane → intermembrane space","matrix → inner membrane → intermembrane space → outer membrane","Outer membrane, then the space between membranes, then the folded inner membrane, then the matrix in the center."],
+// ---- FERMENTATION ----
+["FERM","5.16","Fermentation lets a cell keep making ATP without oxygen by…","recycling NADH back into NAD⁺","recycling NAD⁺ back into NADH","producing enzymes that turn ADP into ATP","breaking lactate down to CO₂ and water","pumping H⁺ ions across the membrane","Glycolysis needs NAD⁺. Fermentation regenerates it so glycolysis (2 ATP) can keep running."],
+["FERM","5.15","When yeast ferment glucose, the products of fermentation are…","ethanol, CO₂, and NAD⁺","lactate, CO₂, and NAD⁺","ethanol, O₂, and NADH","lactate, H₂O, and NADH","acetyl-CoA, CO₂, and ATP","Alcoholic fermentation: pyruvate → ethanol + CO₂, and NADH → NAD⁺."],
+["FERM","5.15","When your muscle cells ferment during intense exercise, pyruvate is converted to…","lactate, with no CO₂ released","ethanol, with CO₂ released","lactate, with CO₂ released","acetyl-CoA, with CO₂ released","glucose, with ATP used up","Lactic acid fermentation: pyruvate → lactate. No CO₂ (that's the yeast version)."],
+["FERM","5.15","Bread dough rises because yeast…","release CO₂ during alcoholic fermentation","release O₂ during alcoholic fermentation","release CO₂ during lactic acid fermentation","release ethanol vapor during glycolysis","release O₂ during the Krebs cycle","The CO₂ bubbles from alcoholic fermentation puff up the dough. The ethanol bakes off."],
+["FERM","5.16","How much ATP is made by the fermentation step itself?","None; the only ATP comes from glycolysis","2 ATP per pyruvate, added to glycolysis","About 36 ATP per glucose molecule","4 ATP per glucose, from the final step","2 ATP per glucose, made in mitochondria","Fermentation makes no ATP. Its job is to recycle NAD⁺ so glycolysis can keep making its 2 ATP."],
+["FERM","5.15","Fermentation takes place in the…","cytoplasm of the cell","mitochondrial matrix","inner mitochondrial membrane","chloroplast stroma","intermembrane space","Glycolysis and fermentation both happen in the cytoplasm."],
+["FERM","5.16","A cell has no oxygen and cannot ferment. Which process will stop first when NAD⁺ runs out?","glycolysis, since it needs NAD⁺ to accept electrons","the Calvin cycle, since it needs NAD⁺ to fix carbon","fermentation, since it needs NAD⁺ to make lactate","nothing, since NAD⁺ is only used inside the ETC","chemiosmosis, since NAD⁺ is what powers ATP synthase","Glycolysis hands electrons to NAD⁺. No NAD⁺ = no glycolysis = no ATP at all."],
+["FERM","5.15","Lactic acid fermentation and alcoholic fermentation are alike because both…","turn NADH back into NAD⁺ by using pyruvate","release CO₂ as the pyruvate is broken down","take place inside the cell's mitochondria","make more ATP than glycolysis does alone","use oxygen as the final electron acceptor","Both convert pyruvate into something (lactate or ethanol) in a way that regenerates NAD⁺."],
+["FERM","5.15","Which of these relies on alcoholic fermentation?","yeast used to make bread","human muscle cells","yogurt-making bacteria","human red blood cells","human brain cells","Yeast make ethanol + CO₂. Muscle cells and yogurt bacteria make lactate."],
+// ---- PHOTOSYNTHESIS ----
+["PHOTO","5.17","The overall reactants of photosynthesis are…","carbon dioxide, water, and light","glucose, oxygen, and light energy","carbon dioxide, oxygen, and ATP","glucose, water, and carbon dioxide","oxygen, water, and light energy","6 CO₂ + 6 H₂O + light → C₆H₁₂O₆ + 6 O₂."],
+["PHOTO","5.18","Some products of the light-dependent reactions are used by the light-independent reactions. These include…","NADPH and ATP","NADP⁺ and ADP","NADH and FADH₂","NADH and ADP","H₂O and CO₂","Light reactions charge up ATP + NADPH. The Calvin cycle spends them and sends back ADP + NADP⁺."],
+["PHOTO","5.18","The light-dependent reactions take place in the…","thylakoid membranes","stroma","mitochondrial matrix","cytoplasm","outer chloroplast membrane","Photosystems with chlorophyll are built into the thylakoid membranes."],
+["PHOTO","5.18","The Calvin cycle takes place in the…","stroma","thylakoid membrane","thylakoid space","granum","mitochondrial matrix","The Calvin cycle (light-independent) runs in the stroma, the fluid around the thylakoids."],
+["PHOTO","5.18","The O₂ released by photosynthesis comes from…","water split during the light-dependent reactions","CO₂ molecules split apart during the Calvin cycle","glucose broken down in the chloroplast stroma","CO₂ split during the light-dependent reactions","water molecules made during the Calvin cycle","Water is split to replace electrons lost by the photosystems. Its oxygen is released as O₂."],
+["PHOTO","5.18","“Carbon fixation” refers to…","attaching CO₂ from the air to an organic molecule in the Calvin cycle","releasing CO₂ from organic molecules into the air in the Krebs cycle","splitting CO₂ to release its oxygen during the light-dependent reactions","absorbing light with carbon-based chlorophyll in the photosystems","storing extra glucose as starch granules in the chloroplast stroma","Fixing = turning inorganic CO₂ into part of an organic (sugar-building) molecule, the first step of the Calvin cycle."],
+["PHOTO","5.18","The role of chlorophyll is to…","absorb light and energize electrons in the photosystems","fix CO₂ into sugar molecules during the Calvin cycle","split glucose into pyruvate inside the chloroplast stroma","pump H⁺ ions directly across the thylakoid membrane","store the ATP made by the light-dependent reactions","Chlorophyll is the pigment that absorbs light and kicks electrons up to a high energy level."],
+["PHOTO","5.18","During the light-dependent reactions, H⁺ ions build up in the…","thylakoid space, then flow out through ATP synthase","stroma, then flow into the thylakoid through ATP synthase","thylakoid space, then move on into the mitochondria","stroma, then are used to split water in the photosystems","intermembrane space, then flow into the matrix","H⁺ is pumped into the thylakoid interior and flows out to the stroma through ATP synthase. (Intermembrane space → matrix is the mitochondrion's version.)"],
+["PHOTO","5.18","A thylakoid is punctured, so its interior is no longer separated from the stroma. This would most directly affect…","the synthesis of ATP from ADP","the absorption of light by chlorophyll","the splitting of water molecules","the release of oxygen molecules","the conversion of CO₂ into sugar","ATP synthase needs an H⁺ gradient across the thylakoid membrane. A hole lets H⁺ leak out, so the gradient (and ATP synthesis) is lost."],
+["PHOTO","5.18","A stack of thylakoids is called a…","granum","stroma","photosystem","crista","chromatid","Thylakoid stacks = grana (singular granum). Cristae are the folds of the mitochondrial inner membrane."],
+["PHOTO","5.18","The Calvin cycle stops soon after a plant is moved into darkness because…","it runs out of the ATP and NADPH made by the light reactions","it needs light to directly power each step of carbon fixation","chlorophyll breaks down quickly as soon as light is gone","the stroma turns too acidic when there is no sunlight","oxygen builds up and blocks the Calvin cycle's enzymes","“Light-independent” means it doesn't use light directly. It still depends on the light reactions for ATP + NADPH."],
+["PHOTO","5.19","Which statement best describes how photosynthesis and cellular respiration are related?","The products of each are the reactants of the other","Both use glucose and oxygen as their main reactants","Plants carry out photosynthesis, while only animals respire","Both release the energy stored in the bonds of glucose","Both take place only in cells that contain chloroplasts","Photosynthesis makes glucose + O₂. Respiration uses glucose + O₂ and makes CO₂ + H₂O, which photosynthesis uses."],
+["PHOTO","5.19","Plant cells carry out cellular respiration…","all of the time, using their mitochondria","only at night, when photosynthesis stops","never, since photosynthesis makes their ATP","only in roots, which lack chloroplasts","only when oxygen levels become very high","Plants have mitochondria and respire constantly. Photosynthesis makes sugar; respiration turns that sugar into usable ATP."],
+["PHOTO","5.19","Something BOTH chloroplasts and mitochondria use to make ATP is…","an H⁺ gradient that powers ATP synthase","a Calvin cycle that fixes carbon dioxide","an electron chain ending at the O₂ molecule","glucose split into two pyruvate molecules","light energy captured by pigment molecules","Both organelles use an ETC to build an H⁺ gradient, then ATP synthase (chemiosmosis)."],
+["PHOTO","5.17","Photosynthesis converts…","light energy into chemical energy","chemical energy into light energy","chemical energy into heat energy","heat energy into chemical energy","light energy into heat energy","Light energy gets stored as chemical energy in the bonds of glucose."],
+["PHOTO","5.18","After the Calvin cycle uses its energy carriers, it sends back to the light reactions…","ADP and NADP⁺","ATP and NADPH","O₂ and glucose","NAD⁺ and FAD","CO₂ and H₂O","Spent carriers (ADP, NADP⁺) go back to the thylakoids to be recharged into ATP and NADPH."],
+// ---- REPRODUCTION & STEM CELLS ----
+["STEM","6.1","Which is an example of asexual reproduction?","A bacterium splitting into two identical cells by fission","A sperm and an egg fusing to form a genetically unique zygote","A flower being pollinated by pollen from a different plant","Meiosis in a frog's testes producing four different sperm","Two parent fish releasing eggs and sperm into the water","Asexual = one parent, identical offspring (binary fission, budding, runners)."],
+["STEM","6.1","Offspring produced by sexual reproduction are…","genetically different from each parent","genetically identical to one of the parents","genetically identical to each other","produced from a single parent cell","made by mitosis of two separate gametes","Two parents' gametes combine, plus meiosis shuffles alleles → unique offspring."],
+["STEM","6.2","Differentiation is the process by which a cell…","becomes specialized by expressing certain genes","deletes the genes it no longer needs to keep","divides into two identical daughter cells","gains new genes so it can take on a new job","returns to an unspecialized stem-cell state","Differentiated cells keep all their DNA. They specialize by turning certain genes on or off."],
+["STEM","6.2","A skin cell and a nerve cell from the same person have…","the same DNA, but they express different genes","different DNA, and they express different genes","the same DNA, and they express the same genes","different DNA, but they express the same genes","half the DNA that the original zygote had","Both came from the same zygote by mitosis, so the DNA is identical. Which genes are ON makes them different."],
+["STEM","6.3","Embryonic stem cells differ from adult stem cells because embryonic stem cells…","can become nearly any cell type in the body","can become only a few closely related cell types","are found mostly in the bone marrow of adults","cannot divide at all once they are removed","have already finished their differentiation","Embryonic stem cells are pluripotent (any cell type). Adult stem cells are limited (ex: only blood cells)."],
+["STEM","6.3","You would most expect stem cells to divide and produce more of themselves using…","mitosis","meiosis","fertilization","differentiation","specialization","Self-renewal makes identical copies → mitosis. Differentiation is what happens when they specialize."],
+["STEM","6.3","Bone marrow cells can produce red blood cells, white blood cells and platelets, but not neurons. These cells are best described as…","adult stem cells","embryonic stem cells","gametes","specialized cells","zygotes","Unspecialized, self-renewing, but limited to one family of cell types = adult stem cells."],
+["STEM","6.2","A specialized cell is one that…","is shaped to carry out one particular job well","can still turn into any other type of body cell","contains more genes than an unspecialized cell","divides much more often than a stem cell does","contains only the genes it needs for its own job","Specialized cells (neurons, RBCs, muscle cells) are shaped for one function. They still carry the full genome."],
+["STEM","6.1","An advantage of sexual reproduction over asexual reproduction is that it…","produces variation that can help a population survive change","produces offspring faster, since only one parent is needed","produces offspring that are exact copies of a successful parent","doesn't require finding a mate or producing any gametes","uses less energy for each offspring that gets produced","Genetic variation = some individuals may survive a new disease or environment. The other choices are advantages of asexual reproduction."],
+["STEM","6.3","What do ALL stem cells have in common?","They are unspecialized and can divide to self-renew","They can turn into every cell type found in the body","They come only from early embryos a few days old","They have already differentiated into one cell type","They divide only by meiosis to make new stem cells","Stem cell = unspecialized + self-renewing + able to differentiate. Only embryonic ones can become (nearly) anything."],
+// ---- CHROMOSOME STRUCTURE ----
+["CHROM","6.4","Chromatin is…","DNA loosely wrapped around histone proteins","a condensed, X-shaped duplicated chromosome","one of the two identical halves of a chromosome","the region where sister chromatids are joined","a protein fiber that pulls on chromosomes","Chromatin = the loose DNA + histone form seen during interphase."],
+["CHROM","6.4","Sister chromatids are…","two identical copies of a chromosome joined at a centromere","two matching chromosomes, one inherited from each parent","two chromosomes of different sizes paired up in meiosis","two different chromosomes joined together at their ends","two copies of a chromosome that sit in separate daughter cells","Sister chromatids are made in S phase and are identical copies held together at the centromere."],
+["CHROM","6.5","Homologous chromosomes are…","a matching pair, one from each parent, with the same genes","two identical copies made during S phase and joined together","any two chromosomes of a similar size inside a nucleus","a pair carrying identical alleles, one from each parent","the X and Y chromosomes of a typical female's cells","Homologs have the same genes in the same order but may carry different alleles (mom's vs dad's version)."],
+["CHROM","6.5","Human body cells contain ___ pairs of autosomes and ___ pair(s) of sex chromosomes.","22; 1","23; 1","22; 2","44; 2","46; 1","23 pairs total = 22 pairs of autosomes + 1 pair of sex chromosomes (XX or XY)."],
+["CHROM","6.12","Which statement is FALSE?","At maturity, ovaries and testes make diploid gametes by meiosis","Each of the 22 maternal autosomes has a homologous paternal autosome","Haploid egg and sperm unite to form a diploid, single-celled zygote","The 23rd pair, the sex chromosomes, is XX in females and XY in males","A typical human somatic cell contains a total of 46 chromosomes","Gametes are HAPLOID (n = 23). Meiosis makes haploid cells."],
+["CHROM","6.6","Histones are…","proteins that DNA wraps around so it can be packaged","enzymes that copy the DNA during the S phase","protein fibers that pull chromatids apart in anaphase","proteins that signal a cell to begin dividing","sugars that make up the backbone of each DNA strand","Histones are spool-like proteins. DNA + histones = chromatin."],
+["CHROM","6.6","Histones are helpful to a cell mainly because they…","let lots of DNA fit in the nucleus without tangling","make extra copies of DNA to hand out to daughter cells","block every gene in the cell from ever being read","attach each chromosome to the spindle during mitosis","signal the cell when it is time to begin the S phase","Wrapping DNA around histones packs ~2 m of DNA into a nucleus and lets it condense neatly for division."],
+["CHROM","6.4","The centromere is…","the region where the two sister chromatids are attached","the structure that organizes spindle fibers in animal cells","the loose DNA seen in the nucleus during interphase","the point where homologous chromosomes swap DNA","the ring of proteins that pinches the cell in two","Centromere = the 'waist' of the X. Don't mix it up with the centrosome, which makes spindle fibers."],
+["CHROM","6.4","Right after S phase, a human cell has ___ chromosomes made of ___ chromatids in total.","46; 92","92; 92","46; 46","23; 46","92; 184","Replication doubles chromatids, not chromosomes. Count centromeres: still 46 chromosomes, now 2 chromatids each = 92."],
+["CHROM","6.4","Before S phase, each chromosome consists of…","a single chromatid","two sister chromatids","a pair of homologs","a tetrad of four chromatids","loose chromatin with no DNA","In G1 each chromosome is one DNA molecule = one chromatid. S phase makes the sister copy."],
+["CHROM","6.5","Which pair is matched correctly?","Autosomes: the 22 pairs shared by males and females","Autosomes: the one pair that determines a person's sex","Sex chromosomes: the 22 pairs shared by males and females","Sex chromosomes: one X or Y found only in the gametes","Autosomes: the chromosomes found only in somatic cells","Autosomes = pairs 1–22. Sex chromosomes = pair 23 (XX or XY). Both are in every cell, gametes included."],
+// ---- CELL CYCLE ----
+["CYCLE","6.7","Which description best matches its phase?","S phase: all of the cell's DNA gets replicated","G1 phase: the sister chromatids separate","G2 phase: the DNA is copied a second time","G0 phase: the cell can never leave this phase","M phase: the cell grows to its largest size","S = synthesis = DNA replication. Sister chromatids separate in anaphase (M), and some G0 cells can re-enter the cycle."],
+["CYCLE","6.7","During the G1 phase, the cell mainly…","grows and carries out normal functions","copies all of the DNA inside its nucleus","divides its nucleus into two new nuclei","pinches its cytoplasm into two new cells","pairs up all its homologous chromosomes","G1 = growth + normal work. DNA replication is S, nuclear division is mitosis, splitting cytoplasm is cytokinesis."],
+["CYCLE","6.8","G2 differs from G1 because, during G2,…","each chromosome is made of two sister chromatids","each chromosome is made of only one chromatid","the cell stops growing and making new proteins","the cell has half as many chromosomes as in G1","the nuclear envelope has already broken down","G2 comes after S, so the DNA has been doubled (2 chromatids per chromosome). The chromosome number is the same."],
+["CYCLE","6.7","A typical cell spends most of its life in…","interphase","prophase","metaphase","cytokinesis","M phase","Interphase (G1 + S + G2) is about 90% of the cycle. M phase is short."],
+["CYCLE","6.8","Mature nerve cells that no longer divide are in the…","G0 phase","G1 phase","G2 phase","S phase","M phase","Cells that exit the cycle and stop dividing are in G0."],
+["CYCLE","6.8","Mitosis and cytokinesis differ because…","mitosis divides the nucleus; cytokinesis divides the cytoplasm","mitosis divides the cytoplasm; cytokinesis divides the nucleus","mitosis happens in plants; cytokinesis happens in animals","mitosis copies the DNA; cytokinesis splits that DNA in half","mitosis is part of interphase; cytokinesis is part of M phase","Both are in M phase. Mitosis = nuclear division (PMAT), cytokinesis = cytoplasm division."],
+["CYCLE","6.7","How long does it take for a cell to complete the entire cell cycle?","it depends on the type of cell","about 10 minutes for all cells","about 1 hour for all cells","about 24 hours for all cells","about 1 year for all cells","Cycle length varies a lot: some cells divide in hours, others take much longer, and some never divide."],
+["CYCLE","6.8","Cytokinesis in plant cells differs from animal cells because plant cells…","build a cell plate between the two new nuclei","pinch inward to form a cleavage furrow","use a contractile ring to split the cell","skip cytokinesis and stay multinucleate","form their new cell wall before mitosis begins","Plants have rigid cell walls, so they build a cell plate (new wall) from the middle out. Animals pinch with a cleavage furrow."],
+["CYCLE","6.8","In animal cells, a cleavage furrow forms because…","a contractile ring of proteins pinches the membrane in","a cell plate grows outward from the center of the cell","spindle fibers push the two halves of the membrane apart","the nuclear envelope pulls the cell membrane inward","the cell wall folds inward to split the cytoplasm","The contractile ring tightens like a drawstring, creating the furrow."],
+["CYCLE","6.8","Interphase and G0 are similar because, in both, the cell…","is not dividing and does its normal functions","is copying its DNA in preparation for division","has permanently left the cell cycle for good","has its chromosomes condensed into X shapes","is actively getting ready to undergo mitosis","Neither is dividing, and both do normal jobs. Only interphase cells are preparing to divide."],
+["CYCLE","6.7","Which shows the correct order of the eukaryotic cell cycle?","G1 → S → G2 → M","S → G1 → G2 → M","G1 → G2 → S → M","G1 → S → M → G2","G2 → S → G1 → M","Grow (G1) → copy DNA (S) → prep (G2) → divide (M)."],
+["CYCLE","6.7","Compared to a cell early in G1, the same cell late in G2 is most likely…","larger, with twice as much DNA","smaller, with twice as much DNA","larger, with the same amount of DNA","the same size, with twice as much DNA","smaller, with half as much DNA","The cell grows through G1 and G2 and has replicated its DNA in S."],
+// ---- MITOSIS ----
+["MITO","6.9","Sister chromatids separate and move to opposite poles during…","anaphase","metaphase","prophase","telophase","interphase","Anaphase = Apart. Each chromatid now counts as its own chromosome."],
+["MITO","6.9","Chromosomes line up single file along the middle of the cell during…","metaphase","prophase","anaphase","telophase","cytokinesis","Metaphase = Middle. In mitosis they line up one by one, not in homologous pairs."],
+["MITO","6.9","Nuclear envelopes re-form and chromosomes begin to unwind during…","telophase","prophase","metaphase","anaphase","S phase","Telophase is basically prophase in reverse: two new nuclei form."],
+["MITO","6.9","Chromatin condenses into visible chromosomes and the nuclear envelope breaks down during…","prophase","metaphase","telophase","anaphase","G2 phase","Prophase: chromosomes condense, nuclear envelope disappears, spindle starts forming."],
+["MITO","6.9","In animal cells, spindle fibers are organized by the…","centrosomes","centromeres","histones","ribosomes","nucleolus","Centrosomes (at the poles) organize the spindle. The fibers attach at centromeres."],
+["MITO","6.15","Daughter cells produced by mitosis are…","genetically identical to the parent cell","genetically different from the parent cell","haploid copies of the original parent cell","identical to each other but not to the parent","half genetically identical to the parent","Mitosis gives exact copies: same number and same DNA as the parent."],
+["MITO","6.13","Mitosis is used for all of the following EXCEPT…","making sperm and egg cells","growing a child's body larger","repairing a cut in the skin","asexual reproduction in amoebas","replacing worn-out blood cells","Gametes are made by meiosis. Growth, repair and asexual reproduction use mitosis."],
+["MITO","6.9","Spindle fibers attach to each chromosome at its…","centromere","centrosome","histones","cell plate","nuclear envelope","Spindle fibers grab the centromere (via proteins there) to line up and pull chromatids."],
+["MITO","6.14","A fertilized egg divides again and again to become a multicellular embryo. This shows…","a zygote dividing by mitosis","a zygote dividing by meiosis","a gamete dividing by mitosis","a gamete dividing by meiosis","a somatic cell dividing by meiosis","The fertilized egg is a zygote, and embryo growth needs identical diploid cells → mitosis."],
+["MITO","6.9","During metaphase of mitosis in a 2n = 8 cell, how are the chromosomes arranged?","8 replicated chromosomes lined up single file","4 homologous pairs lined up side by side","8 single chromatids moving toward each pole","16 chromosomes lined up in a single row","4 replicated chromosomes on each side of the cell","Mitosis never pairs up homologs. All 8 X-shaped chromosomes line up one by one."],
+["MITO","6.9","Right after anaphase begins in a human cell, how many chromosomes are in the whole cell?","92","46","23","184","69","Sister chromatids split, so each becomes its own chromosome: 46 × 2 = 92 (46 heading to each pole)."],
+// ---- REGULATION & CANCER ----
+["REG","6.10","Most of a cell's DNA is replicated, but some segments failed to copy. At which checkpoint is the cell most likely to pause?","G2 checkpoint","G1 checkpoint","M checkpoint","S checkpoint","G0 checkpoint","The G2 checkpoint checks that DNA replication is complete and correct before mitosis."],
+["REG","6.10","A cell confirms that every chromosome is attached to spindle fibers before anaphase begins. This is the…","M checkpoint","G1 checkpoint","G2 checkpoint","S checkpoint","G0 checkpoint","The M (spindle) checkpoint happens in metaphase."],
+["REG","6.10","The checkpoint where a cell “decides” whether to divide based on its size, nutrients and growth factors is the…","G1 checkpoint","G2 checkpoint","M checkpoint","S checkpoint","G0 checkpoint","G1 is the main go/no-go point. Cells that fail it may enter G0."],
+["REG","6.10","Cyclins are…","proteins whose levels rise and fall to drive the cell cycle forward","proteins that DNA wraps around to be packaged inside the nucleus","enzymes that copy the cell's DNA during the S phase of the cycle","signals from outside the cell that tell the cell to start dividing","proteins that make a damaged cell self-destruct in apoptosis","Cyclin levels cycle up and down, switching on the next phase."],
+["REG","6.10","Growth factors are…","signals from outside a cell that stimulate it to divide","proteins inside a cell that copy DNA before division","genes that stop a cell from dividing when it is damaged","proteins that hold sister chromatids at the centromere","nutrients a cell must store before entering G0","Growth factors come from other cells and say “divide!” (ex: during wound healing)."],
+["REG","6.10","Normal cells in a culture dish stop dividing once they form a single layer touching each other. This is…","contact inhibition","apoptosis","differentiation","competitive inhibition","nondisjunction","Touching neighbors signals normal cells to stop dividing. Cancer cells ignore this and pile up."],
+["REG","6.10","Apoptosis is…","programmed cell death when damage can't be repaired","uncontrolled cell division caused by mutated genes","the halt in division when neighboring cells touch","the permanent exit of a cell from the cell cycle","the splitting of the cytoplasm after mitosis ends","Apoptosis = controlled self-destruction to get rid of damaged or unneeded cells."],
+["REG","6.11","Cancer is best described as…","uncontrolled cell division caused by mutations in cell cycle genes","a virus that always infects cells and forces them to divide faster","cells dying too quickly because they undergo too much apoptosis","an error in meiosis that gives every gamete an extra chromosome","cells dividing at a normal rate but failing to fully differentiate","Cancer = mutations break the cell cycle's controls (gas pedal stuck and/or brakes broken)."],
+["REG","6.11","Proto-oncogenes normally…","promote cell division, like a car's gas pedal","stop cell division, like a car's brakes","cause cancer whenever they are switched on","trigger apoptosis in cells with damaged DNA","pack the DNA tightly around histone proteins","Proto-oncogenes are normal “go” genes. Mutated versions (oncogenes) are stuck in “go.”"],
+["REG","6.11","A mutation that turns a proto-oncogene into an oncogene is most like…","a gas pedal that is stuck down","brakes that have stopped working","a gas pedal that has been removed","brakes that are stuck on","a steering wheel that is locked","Oncogene = division signal stuck ON. (Broken brakes = mutated tumor suppressor gene.)"],
+["REG","6.11","Tumor suppressor genes normally…","slow or stop division and can trigger apoptosis","speed up division when growth factors are present","cause tumors whenever they are working normally","convert proto-oncogenes into active oncogenes","copy DNA accurately during the S phase of the cycle","Tumor suppressors (ex: p53) are the brakes. Losing them lets damaged cells keep dividing."],
+["REG","6.11","Which change is MOST likely to contribute to cancer?","A tumor suppressor gene loses its function","A proto-oncogene stops being expressed","A cell's contact inhibition gets stronger","The cell's G1 checkpoint becomes stricter","Damaged cells undergo apoptosis more often","Losing the brakes promotes cancer. All the other choices would slow division or remove damaged cells."],
+["REG","6.11","Cancer cells form tumors mainly because they…","ignore checkpoints and contact inhibition and keep dividing","divide by meiosis instead of mitosis and double their DNA","enter G0 permanently and grow to a very large size","undergo apoptosis faster than other cells can replace them","differentiate into many cell types at the same time","Tumors = masses of cells that keep dividing when they should stop."],
+// ---- MEIOSIS & FERTILIZATION ----
+["MEIO","6.16","Homologous chromosomes separate during…","anaphase I only","anaphase II only","anaphase of mitosis only","both anaphase I and II","metaphase I only","Meiosis I separates homologs. Meiosis II (and mitosis) separates sister chromatids."],
+["MEIO","6.13","In meiosis, sister chromatids separate during…","anaphase II","anaphase I","prophase I","telophase I","metaphase II","Sister chromatids stay together through meiosis I and split in anaphase II."],
+["MEIO","6.12","After telophase I of meiosis, each daughter cell is…","haploid, with chromosomes each made of two chromatids","diploid, with chromosomes each made of two chromatids","haploid, with chromosomes each made of one chromatid","diploid, with chromosomes each made of one chromatid","tetraploid, with chromosomes each made of two chromatids","Meiosis I splits homologs → haploid already, but each chromosome is still an X (2 chromatids) until anaphase II."],
+["MEIO","6.16","Crossing over takes place during…","prophase I, between non-sister chromatids of homologs","prophase II, between the sister chromatids of a chromosome","anaphase I, as homologous chromosomes are pulled apart","metaphase of mitosis, between any two nearby chromosomes","prophase I, between the sister chromatids of a chromosome","Swapping between sister chromatids would change nothing (they're identical). Crossing over is between non-sister chromatids in a tetrad."],
+["MEIO","6.16","Crossing over is important because it…","creates new combinations of alleles on chromosomes","cuts the chromosome number in half in each gamete","makes the daughter cells genetically identical","repairs any errors made during DNA replication","doubles the DNA so that meiosis can begin","Crossing over = genetic recombination → more variation in gametes."],
+["MEIO","6.12","In humans, haploid cells are…","gametes, with 23 chromosomes","somatic cells, with 23 chromosomes","gametes, with 46 chromosomes","somatic cells, with 46 chromosomes","zygotes, with 23 chromosomes","Haploid (n = 23) = egg and sperm. Body cells and zygotes are diploid (46)."],
+["MEIO","6.13","The end result of meiosis is…","four genetically different haploid cells","two genetically identical diploid cells","four genetically identical haploid cells","two genetically different haploid cells","four genetically different diploid cells","Two divisions → 4 cells. Halved → haploid. Crossing over + random alignment → all different."],
+["MEIO","6.14","Gametes must be made by meiosis rather than mitosis so that…","the zygote ends up with 46 chromosomes instead of 92","the gametes are identical copies of the parent's cells","each gamete passes on two full sets of chromosomes","crossing over can double the number of chromosomes","the zygote can skip S phase during its first division","n + n = 2n. Diploid gametes would give 92-chromosome zygotes, doubling every generation."],
+["MEIO","6.16","During prophase I, homologous chromosomes pair up tightly to form a…","tetrad","dyad","centrosome","cell plate","karyotype","Tetrad = homologous pair = 4 chromatids. That's where crossing over happens."],
+["MEIO","6.13","Which event happens in meiosis but NOT in mitosis?","Homologous chromosomes pair up and cross over","Sister chromatids separate at the centromere","Spindle fibers attach to the chromosomes","The nuclear envelope breaks down in prophase","Chromatin condenses into visible chromosomes","Pairing of homologs (synapsis) and crossing over are unique to meiosis I."],
+["MEIO","6.13","Which event happens in BOTH mitosis and meiosis?","DNA is replicated once beforehand, in S phase","Homologous chromosomes line up in pairs at the middle","The cell divides two times in a row before ending","The chromosome number is cut in half overall","Crossing over mixes the parents' alleles","Both are preceded by one S phase. Only meiosis pairs homologs, divides twice and halves the number."],
+["MEIO","6.13","In humans, meiosis takes place in…","the ovaries and testes","all somatic cells","the skin and bone marrow","the zygote after fertilization","every cell during growth","Meiosis makes gametes, so it happens only in the reproductive organs (gonads)."],
+["MEIO","6.13","Metaphase I differs from metaphase II because in metaphase I…","homologous pairs line up side by side across the middle","single chromosomes line up one by one across the middle","the sister chromatids have already been separated","the cell has the haploid number of chromosomes","each chromosome is made of only one chromatid","Metaphase I = pairs (tetrads) at the plate. Metaphase II looks like mitosis but in a haploid cell."],
+["MEIO","6.12","Fertilization is…","the fusion of a haploid sperm and egg into a diploid zygote","the fusion of two diploid gametes into a tetraploid zygote","the division of a zygote into two new cells by mitosis","the splitting of a diploid cell into four haploid gametes","the exchange of DNA segments between homologous chromosomes","n (sperm) + n (egg) → 2n zygote."],
+["MEIO","6.15","Which pair of events produces genetic variation among gametes?","crossing over and the random alignment of homologs in metaphase I","DNA replication in S phase and cytokinesis at the end of division","histones packaging DNA and chromatin condensing in prophase","contact inhibition and apoptosis acting at the cell checkpoints","sister chromatids separating in anaphase of mitosis and meiosis II","Crossing over shuffles alleles within chromosomes, and random homolog alignment shuffles whole chromosomes."],
+["MEIO","6.13","Which statement about meiosis is FALSE?","Meiosis II halves the cell's chromosome number","Meiosis I separates the homologous chromosomes","Meiosis II separates the sister chromatids","Crossing over happens during prophase I","Meiosis ends with four haploid daughter cells","The number is halved in meiosis I (homologs separate). Meiosis II just splits chromatids, so the count stays n."],
+["MEIO","6.14","A species has 2n = 20. How many chromosomes are in its gametes and in its zygote?","10 in gametes; 20 in the zygote","20 in gametes; 40 in the zygote","10 in gametes; 10 in the zygote","20 in gametes; 20 in the zygote","5 in gametes; 10 in the zygote","Gametes are haploid (n = 10). Fertilization restores 2n = 20."],
+// ---- CHROMOSOMAL DIFFERENCES ----
+["ABN","6.17","Nondisjunction is…","chromosomes failing to separate correctly in meiosis","the exchange of segments between homologous chromosomes","the failure of the cytoplasm to divide after mitosis","the loss of control over the cell cycle in body cells","the pairing of homologous chromosomes in prophase I","Non-disjunction = “not separating.” It gives gametes an extra or missing chromosome."],
+["ABN","6.17","If nondisjunction were to occur, it would be most likely to eventually lead to…","aneuploidy in a future zygote","formation of cancer cells","increased contact inhibition","a cell unable to finish mitosis","loss of tumor suppressor genes","Abnormal gametes → fertilization → zygote with an extra or missing chromosome (aneuploidy)."],
+["ABN","6.18","A cell with three complete sets of chromosomes (3n) is…","polyploid","aneuploid","monosomic","trisomic","haploid","Extra whole SETS = polyploidy. Aneuploidy (trisomy, monosomy) = one chromosome extra or missing."],
+["ABN","6.18","A person with 47 chromosomes because of one extra chromosome has…","a trisomy","a monosomy","polyploidy","a triploid set","a tetrad","2n + 1 = trisomy (three copies of one chromosome)."],
+["ABN","6.20","Down syndrome is caused by…","three copies of chromosome 21","one copy of chromosome 21","an XXY set of sex chromosomes","a single X with no partner","three copies of chromosome 18","Down syndrome = trisomy 21 (47 chromosomes)."],
+["ABN","6.20","Turner syndrome results from…","a single X chromosome (45, X)","an extra X in a male (47, XXY)","an extra chromosome 21 (47)","three X chromosomes (47, XXX)","a missing chromosome 21 (45)","Turner = monosomy X: a female with only one X."],
+["ABN","6.20","A person with the sex chromosomes XXY is…","male, and often tall and infertile","female, and often short and infertile","male, with features of trisomy 21","female, with one extra autosome","male, with one fewer chromosome","XXY = Klinefelter syndrome. Any Y → male. 47 chromosomes."],
+["ABN","6.19","A karyotype is…","an image of a cell's chromosomes arranged in homologous pairs","a map of the genes found along one particular chromosome","a list of the alleles a person inherited from each parent","a diagram of the phases a cell goes through as it divides","a picture of a cell's uncondensed DNA during interphase","Karyotype = chromosomes photographed and lined up in pairs by size and banding."],
+["ABN","6.19","Karyotypes are made from cells in…","metaphase, when chromosomes are most condensed","interphase, when chromosomes are most condensed","G1, when chromosomes have only one chromatid","telophase, when chromosomes are unwinding","S phase, while DNA is being replicated","Chromosomes are most condensed (most visible) in metaphase."],
+["ABN","6.19","Which of these could a karyotype NOT detect?","a single-base mutation in a gene","an extra copy of chromosome 21","a missing X or Y chromosome","the biological sex of a fetus","an extra full set of chromosomes","Karyotypes show chromosome number and big structural changes, not tiny changes in the DNA sequence."],
+["ABN","6.17","Homologous chromosomes fail to separate in meiosis I (meiosis II is normal). The resulting gametes are…","all abnormal: two are n + 1 and two are n − 1","half abnormal: one n + 1, one n − 1, two normal","all normal, because meiosis II corrects the error","all n + 1, since every cell gets the extra copy","two normal and two with no chromosomes at all","An error in meiosis I sends both homologs to one cell, so every gamete downstream is off. An error in meiosis II gives 2 normal + 1 n+1 + 1 n−1."],
+["ABN","6.18","Monosomy means…","one chromosome of a pair is missing (2n − 1)","one extra copy of a chromosome is present (2n + 1)","one whole set of chromosomes is missing (n)","one extra full set of chromosomes is present (3n)","each pair has one chromosome from each parent","Mono = one copy instead of two. Turner syndrome (45, X) is the classic human example."],
+["ABN","6.17","A sperm with 24 chromosomes fertilizes a normal egg. The zygote will have…","47 chromosomes, a trisomy","47 chromosomes, a monosomy","45 chromosomes, a trisomy","48 chromosomes, a polyploidy","46 chromosomes, which is normal","24 + 23 = 47 → one chromosome in triplicate = trisomy."],
+["ABN","6.18","Polyploidy is most common, and often useful, in…","plants like wheat and strawberries","humans who have Down syndrome","mammals such as dogs and cats","bacteria such as E. coli cells","humans who have Turner syndrome","Many crop plants are polyploid (bigger fruit, hardier). In animals it's almost always lethal."],
+["ABN","6.20","Which correctly pairs a condition with its karyotype?","Klinefelter syndrome: 47, XXY","Turner syndrome: 47, XXY","Klinefelter syndrome: 47, +21","Klinefelter syndrome: 45, X","Turner syndrome: 47, +21","Down = 47 (+21), Turner = 45 X, Klinefelter = 47 XXY."]
+];
+
+// ===== helpers =====
+const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const PK=a=>a[Math.floor(Math.random()*a.length)];
+const SH=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function fillDist(ans,cands){const out=[];const seen=new Set([String(ans)]);for(const c of cands){const s=String(c);if(!seen.has(s)){seen.add(s);out.push(s);}if(out.length===4)break;}return out;}
+const MAT="#ff7aa8", PAT="#5ab0ff";
+
+// ======================= CALC GENERATORS =======================
+const STAGES=[
+ {k:"G1",d:"in G1 (before S phase)",c:2,t:2,why:"Before S phase each chromosome is a single chromatid, so chromosomes = chromatids = 2n.",tag:"CYCLE",rev:"6.7"},
+ {k:"G2",d:"in G2 (after S phase)",c:2,t:4,why:"S phase copies each chromosome into 2 sister chromatids. Chromosome count (count centromeres) stays 2n; chromatids double to 4n.",tag:"CYCLE",rev:"6.8"},
+ {k:"MET",d:"in metaphase of mitosis",c:2,t:4,why:"Metaphase is still before anything separates: 2n X-shaped chromosomes, 2 chromatids each = 4n chromatids.",tag:"MITO",rev:"6.9"},
+ {k:"ANA",d:"in anaphase of mitosis (whole cell)",c:4,t:4,why:"In anaphase the sister chromatids split, and each chromatid now counts as its own chromosome: 4n chromosomes, each 1 chromatid.",tag:"MITO",rev:"6.9"},
+ {k:"DAU",d:"in one daughter cell right after mitosis",c:2,t:2,why:"Mitosis gives identical diploid cells: 2n chromosomes, each a single chromatid.",tag:"MITO",rev:"6.15"},
+ {k:"P1",d:"in prophase I of meiosis",c:2,t:4,why:"Prophase I comes right after S phase: 2n chromosomes (n tetrads), 4n chromatids.",tag:"MEIO",rev:"6.16"},
+ {k:"M1",d:"in one cell right after meiosis I",c:1,t:2,why:"Meiosis I separates homologs, so each cell is haploid (n chromosomes), but each chromosome still has 2 chromatids → 2n chromatids.",tag:"MEIO",rev:"6.12"},
+ {k:"M2",d:"in one gamete after meiosis II",c:1,t:1,why:"Meiosis II separates sister chromatids: n chromosomes, 1 chromatid each.",tag:"MEIO",rev:"6.12"},
+ {k:"ZYG",d:"in the zygote right after fertilization",c:2,t:2,why:"Haploid sperm (n) + haploid egg (n) = 2n chromosomes, each a single chromatid.",tag:"MEIO",rev:"6.14"}
+];
+function genCount(){
+  const N2=PK([4,6,8,10,12,14,16,18,20,24,46]), n=N2/2;
+  const mode=Math.random();
+  if(mode<0.3){ // practice-test #7 style pair
+    const ans=`${2*N2} – ${N2}`;
+    const cands=[`${N2} – ${N2}`,`${2*N2} – ${2*N2}`,`${N2} – ${n}`,`${2*N2} – ${n}`,`${N2} – ${2*N2}`,`${4*N2} – ${N2}`];
+    return {kind:"calc",tag:"MITO",review:"6.9",
+      q:`A cell starts out containing a total of <b>${N2} chromosomes</b>. It goes through interphase and then mitosis. Just <b>before mitosis</b> it has a total of ____ chromatids. Just <b>after mitosis</b>, one daughter cell has a total of ____ chromatids.`,
+      ans,dist:fillDist(ans,SH(cands)),
+      sol:`Interphase (S phase) copies every chromosome → ${N2} chromosomes × 2 chromatids = <b>${2*N2}</b> chromatids before mitosis.<br>Mitosis splits the sister chromatids, so each daughter gets ${N2} single-chromatid chromosomes = <b>${N2}</b> chromatids.`,
+      hint:"S phase doubles chromatids, not chromosomes."};
+  }
+  if(mode<0.45){
+    const ask=PK(["tetrads in prophase I","homologous pairs in one of its body cells"]);
+    const ans=n;
+    return {kind:"calc",tag:"MEIO",review:"6.16",q:`An organism has a diploid number of <b>2n = ${N2}</b>. How many <b>${ask}</b>?`,
+      ans:String(ans),dist:fillDist(ans,SH([N2,2*N2,4*N2,n%2===0?n/2:3*n,n+1])),
+      sol:`2n = ${N2} means ${N2} chromosomes arranged in <b>${n}</b> homologous pairs. In prophase I each pair forms one tetrad → <b>${n}</b>.`,hint:"Pairs, not individual chromosomes."};
+  }
+  const st=PK(STAGES); const C=st.c*n, T=st.t*n;
+  const asking=PK(["pair","chromosomes","chromatids"]);
+  let q,ans,cands;
+  const pool=[n,2*n,4*n];
+  if(asking==="pair"){
+    ans=`${C} chromosomes, ${T} chromatids`;
+    cands=[];for(const a of pool)for(const b of pool) if(b>=a) cands.push(`${a} chromosomes, ${b} chromatids`);
+    cands.push(`${8*n} chromosomes, ${8*n} chromatids`);
+    q=`A species has <b>2n = ${N2}</b>. How many chromosomes and chromatids are in a cell <b>${st.d}</b>?`;
+  } else {
+    ans=String(asking==="chromosomes"?C:T);
+    cands=SH([n,2*n,4*n,8*n,n%2===0?n/2:3*n]);
+    q=`A species has <b>2n = ${N2}</b>. How many <b>${asking}</b> are in a cell <b>${st.d}</b>?`;
+  }
+  return {kind:"calc",tag:st.tag,review:st.rev,q,ans,dist:fillDist(ans,SH(cands)),
+    sol:`${st.why}<br>Here n = ${n}: <b>${C}</b> chromosomes and <b>${T}</b> chromatids.`,
+    hint:"Count centromeres for chromosomes. An X = 2 chromatids."};
+}
+function genStoich(){
+  const N=RI(2,9);
+  const S=[
+   {tag:"RESP",rev:"5.11",q:`How many <b>pyruvate</b> molecules are made when <b>${N} glucose</b> molecules go through glycolysis?`,a:2*N,c:[N,4*N,6*N,3*N],sol:`Glycolysis splits each 6-carbon glucose into <b>2</b> pyruvate (3 carbons each). ${N} × 2 = <b>${2*N}</b>.`,hint:"One glucose splits in half."},
+   {tag:"FERM",rev:"5.16",q:`Yeast in a sealed jar with no oxygen break down <b>${N} glucose</b> molecules. What is the <b>net ATP</b> produced?`,a:2*N,c:[4*N,0,36*N,N,6*N],sol:`No O₂ → glycolysis + fermentation only. Glycolysis nets <b>2 ATP</b> per glucose; fermentation adds 0. ${N} × 2 = <b>${2*N}</b>.`,hint:"Fermentation itself makes no ATP."},
+   {tag:"RESP",rev:"5.10",q:`<b>${N} glucose</b> molecules are completely broken down by aerobic respiration. How many <b>CO₂</b> molecules are released?`,a:6*N,c:[2*N,3*N,12*N,N,4*N],sol:`C₆H₁₂O₆ + 6 O₂ → <b>6 CO₂</b> + 6 H₂O. Each glucose has 6 carbons, and every carbon leaves as CO₂. ${N} × 6 = <b>${6*N}</b>.`,hint:"Count glucose's carbons."},
+   {tag:"RESP",rev:"5.10",q:`How many <b>O₂</b> molecules are used to completely break down <b>${N} glucose</b> by aerobic respiration?`,a:6*N,c:[2*N,3*N,12*N,N,4*N],sol:`The balanced equation uses <b>6 O₂</b> per glucose. ${N} × 6 = <b>${6*N}</b>.`,hint:"Look at the balanced equation."},
+   {tag:"RESP",rev:"5.11",q:`How many turns of the <b>Krebs cycle</b> are needed to process <b>${N} glucose</b> molecules?`,a:2*N,c:[N,4*N,6*N,3*N],sol:`Each glucose → 2 pyruvate → <b>2 acetyl-CoA</b>, and each acetyl-CoA runs the cycle once. ${N} × 2 = <b>${2*N}</b>.`,hint:"One turn per acetyl-CoA."},
+   {tag:"FERM",rev:"5.15",q:`Yeast ferment <b>${N} glucose</b> by alcoholic fermentation. How many <b>CO₂</b> molecules are released?`,a:2*N,c:[0,N,6*N,4*N,3*N],sol:`Each pyruvate → ethanol + <b>1 CO₂</b>, and each glucose makes 2 pyruvate. ${N} × 2 = <b>${2*N}</b>. (Lactic acid fermentation would release 0.)`,hint:"One CO₂ per pyruvate."},
+   {tag:"PHOTO",rev:"5.18",q:`How many <b>CO₂</b> molecules must be fixed by the Calvin cycle to build <b>${N} glucose</b> molecules?`,a:6*N,c:[N,2*N,3*N,12*N],sol:`Each glucose has 6 carbons, and each comes from one CO₂ (6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂). ${N} × 6 = <b>${6*N}</b>.`,hint:"Count carbons."},
+   {tag:"PHOTO",rev:"5.17",q:`A leaf makes <b>${N} glucose</b> molecules by photosynthesis. How many <b>O₂</b> molecules are released?`,a:6*N,c:[N,2*N,3*N,12*N],sol:`6 CO₂ + 6 H₂O + light → C₆H₁₂O₆ + <b>6 O₂</b>. ${N} × 6 = <b>${6*N}</b>.`,hint:"Balanced equation."},
+   {tag:"RESP",rev:"5.11",q:`Using your class's estimate, about how many <b>ATP</b> can aerobic respiration make from <b>${N} glucose</b> molecules?`,a:`${36*N}–${38*N}`,c:[`${2*N}`,`${4*N}`,`${32*N}–${34*N}`,`${18*N}–${19*N}`,`${6*N}`],sol:`About <b>36–38 ATP</b> per glucose → ${N} × (36–38) = <b>${36*N}–${38*N}</b>. (${32*N}–${34*N} would be the ETC's share only.)`,hint:"≈36–38 per glucose."}
+  ];
+  const s=PK(S);
+  return {kind:"calc",tag:s.tag,review:s.rev,q:s.q,ans:String(s.a),dist:fillDist(s.a,SH(s.c)),sol:s.sol,hint:s.hint};
+}
+function genPH(){
+  const d=RI(1,4), lo=RI(1,13-d), hi=lo+d;
+  const fmt=x=>x>=1?x.toLocaleString():x;
+  const ans=`${fmt(10**d)}× more H⁺`;
+  const c=[`${d}× more H⁺`,`${2*d}× more H⁺`,`${fmt(10**d)}× fewer H⁺`,`${fmt(10**(d+1))}× more H⁺`,`${10*d}× more H⁺`,`${fmt(10**(d-1>0?d-1:2))}× more H⁺`];
+  return {kind:"calc",tag:"ENZ",review:"5.7",q:`Compared to a solution at <b>pH ${hi}</b>, a solution at <b>pH ${lo}</b> has…`,ans,dist:fillDist(ans,SH(c)),
+   sol:`Each pH unit is a <b>10×</b> change in H⁺. The difference is ${d} unit${d>1?"s":""} → 10${d>1?"<sup>"+d+"</sup>":""} = <b>${fmt(10**d)}×</b>. Lower pH = <b>more</b> H⁺ (more acidic).`,hint:"Each step = ×10, not ×2."};
+}
+const CALC_GENS=[[genCount,0.55],[genStoich,0.32],[genPH,0.13]];
+
+// ======================= SVG VISUAL GENERATORS =======================
+const svgWrap=(w,h,inner)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">${inner}</svg>`;
+function capsule(len,col,w){w=w||7;return `<rect x="${-len/2}" y="${-w/2}" width="${len}" height="${w}" rx="${w/2}" fill="${col}"/>`;}
+// replicated chromosome (2 chromatids) centered at x,y, long axis at angle ang
+function repChrom(x,y,len,ang,col,cross){
+  let s=`<g transform="translate(${x},${y}) rotate(${ang})"><g transform="translate(0,-3.6)">${capsule(len,col)}</g><g transform="translate(0,3.6)">${capsule(len,col)}</g>`;
+  if(cross) s+=`<g transform="translate(${len/2-7},3.6)">${capsule(12,cross)}</g>`;
+  return s+`<circle r="3.2" fill="#fff" opacity=".85"/></g>`;
+}
+function oneChrom(x,y,len,ang,col){return `<g transform="translate(${x},${y}) rotate(${ang})">${capsule(len,col)}<circle cx="${-len/2+3}" r="2.4" fill="#fff" opacity=".8"/></g>`;}
+// V-shaped chromatid being pulled toward a pole; tip at (x,y), arms trail away from pole
+function vChrom(x,y,len,dir,col){ // dir=-1 pole on left, +1 pole on right
+  const a=len*0.5,dx=-dir*a*0.95,dy=a*0.42;
+  return `<path d="M${x+dx},${y-dy} L${x},${y} L${x+dx},${y+dy}" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${x}" cy="${y}" r="2.6" fill="#fff" opacity=".85"/>`;
+}
+function vRep(x,y,len,dir,col){ // replicated chromosome dragged by centromere (anaphase I): two V arms stacked
+  return vChrom(x,y-4,len,dir,col)+vChrom(x,y+4,len,dir,col);
+}
+const CELLBG="#1d2b3a", CELLST="#6c8aa8";
+function centro(x,y){return `<g stroke="#ffd36e" stroke-width="1.5">${[0,45,90,135].map(a=>`<line x1="${x-7*Math.cos(a*Math.PI/180)}" y1="${y-7*Math.sin(a*Math.PI/180)}" x2="${x+7*Math.cos(a*Math.PI/180)}" y2="${y+7*Math.sin(a*Math.PI/180)}"/>`).join("")}</g><circle cx="${x}" cy="${y}" r="3" fill="#ffd36e"/>`;}
+function spin(px,py,tx,ty){return `<line x1="${px}" y1="${py}" x2="${tx}" y2="${ty}" stroke="#9fb6cc" stroke-width="1" opacity=".55"/>`;}
+
+function drawPhase(ph,n){
+  const LEN=[46,34,24].slice(0,n);
+  const W=320,H=200,cx=160,cy=100;
+  let s=`<ellipse cx="${cx}" cy="${cy}" rx="146" ry="88" fill="${CELLBG}" stroke="${CELLST}" stroke-width="2.5"/>`;
+  const L=[22,100],Rr=[298,100];
+  if(ph==="pro"||ph==="pro1"){
+    s+=`<circle cx="${cx}" cy="${cy}" r="66" fill="none" stroke="${CELLST}" stroke-width="1.5" stroke-dasharray="5 6" opacity=".8"/>`;
+    s+=centro(62,62)+centro(258,138);
+    const spots=ph==='pro1'?SH([[112,78],[208,80],[160,130]]):SH([[118,72],[196,74],[128,128],[200,126],[160,100],[150,62],[172,140]]);
+    let k=0;
+    for(let i=0;i<n;i++){
+      if(ph==="pro"){
+        const p1=spots[k++],p2=spots[k++];
+        s+=repChrom(p1[0],p1[1],LEN[i],RI(0,170),MAT)+repChrom(p2[0],p2[1],LEN[i],RI(0,170),PAT);
+      } else {
+        const p=spots[k++],a=RI(0,170);
+        const rad=a*Math.PI/180,ox=-Math.sin(rad)*7.5,oy=Math.cos(rad)*7.5;
+        s+=repChrom(p[0]-ox,p[1]-oy,LEN[i]*0.85,a,MAT,i===0?PAT:null)+repChrom(p[0]+ox,p[1]+oy,LEN[i]*0.85,a,PAT,i===0?MAT:null);
+      }
+    }
+  }
+  if(ph==="met"){
+    s+=centro(L[0],L[1])+centro(Rr[0],Rr[1]);
+    const items=SH([...LEN.map(l=>[l,MAT]),...LEN.map(l=>[l,PAT])]);
+    const gap=160/(items.length); items.forEach((it,i)=>{const y=cy-80+gap*(i+0.5);s+=spin(L[0],L[1],cx-3.6,y)+spin(Rr[0],Rr[1],cx+3.6,y)+repChrom(cx,y,Math.min(it[0]*0.72,gap-5),90,it[1]);});
+  }
+  if(ph==="met1"){
+    s+=centro(L[0],L[1])+centro(Rr[0],Rr[1]);
+    const gap=150/n; LEN.forEach((l,i)=>{const y=cy-75+gap*(i+0.5);const left=Math.random()<.5?MAT:PAT,right=left===MAT?PAT:MAT;
+      s+=spin(L[0],L[1],cx-11,y)+spin(Rr[0],Rr[1],cx+11,y)+repChrom(cx-8,y,l*0.85,90,left,i===0?right:null)+repChrom(cx+8,y,l*0.85,90,right,i===0?left:null);});
+  }
+  if(ph==="ana"){
+    s+=centro(L[0],L[1])+centro(Rr[0],Rr[1]);
+    const items=SH([...LEN.map(l=>[l,MAT]),...LEN.map(l=>[l,PAT])]);
+    const gap=140/items.length;
+    items.forEach((it,i)=>{const y=cy-70+gap*(i+0.5);const xl=78+RI(-4,4),xr=242+RI(-4,4);const ln=Math.min(it[0]*0.8,gap*1.7);
+      s+=spin(L[0],L[1],xl,y)+spin(Rr[0],Rr[1],xr,y)+vChrom(xl,y,ln,-1,it[1])+vChrom(xr,y,ln,1,it[1]);});
+  }
+  if(ph==="ana1"){
+    s+=centro(L[0],L[1])+centro(Rr[0],Rr[1]);
+    const gap=120/n;
+    LEN.forEach((l,i)=>{const y=cy-60+gap*(i+0.5);const left=Math.random()<.5?MAT:PAT,right=left===MAT?PAT:MAT;
+      s+=spin(L[0],L[1],86,y)+spin(Rr[0],Rr[1],234,y)+vRep(86,y,l*0.8,-1,left)+vRep(234,y,l*0.8,1,right);});
+  }
+  if(ph==="telo"){
+    s=`<path d="M160,22 C 60,0 8,40 10,100 C 8,160 60,200 160,178 C 150,150 150,50 160,22 Z" fill="${CELLBG}" stroke="${CELLST}" stroke-width="2.5"/><path d="M160,22 C 260,0 312,40 310,100 C 312,160 260,200 160,178 C 170,150 170,50 160,22 Z" fill="${CELLBG}" stroke="${CELLST}" stroke-width="2.5"/>`;
+    for(const ccx of [82,238]){
+      s+=`<circle cx="${ccx}" cy="100" r="46" fill="none" stroke="${CELLST}" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+      const items=[...LEN.map(l=>[l,MAT]),...LEN.map(l=>[l,PAT])];
+      items.forEach((it,i)=>{const ang=i*(360/items.length)+RI(-10,10),r=20;s+=oneChrom(ccx+r*Math.cos(ang*Math.PI/180),100+r*Math.sin(ang*Math.PI/180),it[0]*0.6,ang+90,it[1]);});
+    }
+  }
+  if(ph==="met2"||ph==="ana2"){
+    s="";
+    for(const ccx of [82,238]){
+      s+=`<ellipse cx="${ccx}" cy="100" rx="74" ry="80" fill="${CELLBG}" stroke="${CELLST}" stroke-width="2.5"/>`+centro(ccx,26)+centro(ccx,174);
+      const cols=LEN.map(()=>Math.random()<.5?MAT:PAT);
+      const gap=120/n;
+      LEN.forEach((l,i)=>{const x=ccx-60+gap*(i+0.5);
+        if(ph==="met2"){s+=spin(ccx,26,x,96)+spin(ccx,174,x,104)+repChrom(x,100,l*0.62,0,cols[i]);}
+        else {s+=spin(ccx,26,x,58)+spin(ccx,174,x,142);
+          s+=`<g transform="rotate(90 ${x} 58)">${vChrom(x,58,l*0.7,-1,cols[i])}</g><g transform="rotate(90 ${x} 142)">${vChrom(x,142,l*0.7,1,cols[i])}</g>`;}
+      });
+    }
+  }
+  return svgWrap(W,H,s);
+}
+const PHASES={pro:{name:"Prophase (mitosis)",tag:"MITO",rev:"6.9",why:"Chromosomes are condensed X's scattered around, NOT paired with their homologs; the nuclear envelope is breaking down and the spindle is forming."},
+ met:{name:"Metaphase (mitosis)",tag:"MITO",rev:"6.9",why:"All the X-shaped chromosomes are lined up single file in the middle, each one attached to both poles. No homologous pairs → mitosis."},
+ ana:{name:"Anaphase (mitosis)",tag:"MITO",rev:"6.9",why:"Single chromatids (V shapes) are pulled to each pole, and each side gets a full set (2n). Sister chromatids separating = mitosis or anaphase II; a full 2n per side = mitosis."},
+ telo:{name:"Telophase (mitosis)",tag:"MITO",rev:"6.9",why:"Two nuclei are re-forming with unwinding single-chromatid chromosomes, and the cell is pinching in (cleavage furrow)."},
+ pro1:{name:"Prophase I",tag:"MEIO",rev:"6.16",why:"Homologous chromosomes are paired up as tetrads, and you can see swapped tips from crossing over. Only prophase I does that."},
+ met1:{name:"Metaphase I",tag:"MEIO",rev:"6.13",why:"Homologous PAIRS line up side by side across the middle, with each homolog facing a different pole."},
+ ana1:{name:"Anaphase I",tag:"MEIO",rev:"6.13",why:"Whole X-shaped chromosomes (sister chromatids still attached) move to the poles: homologs separating. Only n per side."},
+ met2:{name:"Metaphase II",tag:"MEIO",rev:"6.13",why:"Two haploid cells, each with a few X-shaped chromosomes lined up single file. That's metaphase II (after meiosis I already split the homologs)."},
+ ana2:{name:"Anaphase II",tag:"MEIO",rev:"6.13",why:"Two haploid cells, each pulling single sister chromatids apart."}};
+const CONFUSE={pro:["pro1","met","telo","met2","ana"],met:["met1","met2","ana","pro","ana1"],ana:["ana1","ana2","met","telo","met1"],telo:["ana","pro","ana2","ana1","met"],pro1:["pro","met1","met","ana1","met2"],met1:["met","met2","ana1","pro1","ana"],ana1:["ana","ana2","met1","telo","met"],met2:["met","met1","ana2","pro","ana1"],ana2:["ana","ana1","met2","telo","met"]};
+function genPhase(){
+  const ph=PK(Object.keys(PHASES)), n=PK([2,3]), P=PHASES[ph];
+  const img=drawPhase(ph,n);
+  if(Math.random()<0.25 && ["met","ana","met1","ana1"].includes(ph)){
+    const chromCount={met:2*n,ana:4*n,met1:2*n,ana1:2*n}[ph];
+    const ans=String(chromCount);
+    return {kind:"vis",tag:P.tag,review:"6.4",q:`<div>How many <b>chromosomes</b> are in the cell shown? (Pink = maternal, blue = paternal.)</div>${img}`,ans,dist:fillDist(ans,SH([n,2*n,4*n,8*n,3*n])),
+      sol:`Count <b>centromeres</b> (white dots), not arms. This is ${P.name}: <b>${chromCount}</b> chromosomes. ${ph==="ana"?"Once sister chromatids separate, each one counts as its own chromosome.":"Each X counts as 1 chromosome even though it has 2 chromatids."}`,hint:"1 centromere = 1 chromosome."};
+  }
+  const ans=P.name;
+  return {kind:"vis",tag:P.tag,review:P.rev,q:`<div>Which stage of cell division is shown? (Pink = maternal, blue = paternal chromosomes.)</div>${img}`,ans,dist:CONFUSE[ph].slice(0,4).map(k=>PHASES[k].name),sol:P.why,hint:"Are homologs paired? Are chromatids still joined? How many cells?"};
+}
+
+// ---- karyotype ----
+function drawKaryo(sex,tri21){
+  let s=`<rect width="320" height="226" rx="10" fill="#f3efe6"/>`;
+  const rows=[[1,2,3,4,5],[6,7,8,9,10,11,12],[13,14,15,16,17,18],[19,20,21,22,"S"]];
+  const H=k=>k==="X"?34:k==="Y"?17:Math.round(48-k*1.5);
+  const chrom=(x,yb,k,id)=>{const h=H(k);const y=yb-h;const cpos=y+h*(k==="Y"||k>=13&&k<=15||k===21||k===22?0.18:0.38);
+    let b=`<rect x="${x}" y="${y}" width="7" height="${h}" rx="3.5" fill="#6b5a7a"/>`;
+    const nb=Math.max(1,Math.floor(h/10));for(let i=0;i<nb;i++){const by=y+4+((i*37+((id||0)*13))%Math.max(1,h-8));b+=`<rect x="${x}" y="${by}" width="7" height="2.2" fill="#2d2238"/>`;}
+    b+=`<rect x="${x-0.6}" y="${cpos}" width="8.2" height="2.4" fill="#f3efe6"/>`;return b;};
+  const rowY=[58,110,162,218];
+  rows.forEach((r,ri)=>{const slot=320/r.length;r.forEach((k,i)=>{const cx=slot*(i+0.5);let list;
+    if(k==="S") list=sex.split(""); else list=k===21&&tri21?[21,21,21]:[k,k];
+    const tot=list.length*10;let x=cx-tot/2+1.5;
+    list.forEach((kk,j)=>{s+=chrom(x,rowY[ri]-9,kk==="X"||kk==="Y"?kk:kk,j);x+=10;});
+    s+=`<text x="${cx}" y="${rowY[ri]}" font-size="8" text-anchor="middle" fill="#4a3d55">${k==="S"?"":k}</text>`;
+    if(k==="S") s+=`<text x="${cx}" y="${rowY[ri]}" font-size="7.5" text-anchor="middle" fill="#4a3d55">${sex.split("").join(" ")}</text>`;
+  });});
+  return svgWrap(320,226,s);
+}
+function genKaryo(){
+  const cases=[
+   {id:"F",sex:"XX",t21:false,lab:"is a typical female (46, XX)",tot:46,female:true},
+   {id:"M",sex:"XY",t21:false,lab:"is a typical male (46, XY)",tot:46,female:false},
+   {id:"D",sex:PK(["XX","XY"]),t21:true,lab:"has Down syndrome (trisomy 21)",tot:47},
+   {id:"T",sex:"X",t21:false,lab:"has Turner syndrome (45, X)",tot:45,female:true},
+   {id:"K",sex:"XXY",t21:false,lab:"has Klinefelter syndrome (47, XXY)",tot:47,female:false}];
+  const c=PK(cases); if(c.id==="D") c.female=c.sex==="XX";
+  const img=drawKaryo(c.sex,c.t21);
+  const v=Math.random();
+  const readSol=`Count: <b>${c.tot}</b> chromosomes. Pair 21: <b>${c.t21?"three copies":"two copies"}</b>. Sex chromosomes: <b>${c.sex.split("").join("")}</b>${c.sex==="X"?" (only one X)":""}. → this person ${c.lab}${c.id==="D"?(c.female?", female":", male"):""}.`;
+  if(v<0.4){
+    return {kind:"vis",tag:"ABN",review:"6.20",q:`<div>Based on this karyotype, the person most likely…</div>${img}`,ans:c.lab,dist:cases.filter(x=>x.id!==c.id).map(x=>x.lab),sol:readSol,hint:"Count, check pair 21, then check the sex pair."};
+  }
+  if(v<0.6){
+    const ans=String(c.tot);
+    return {kind:"vis",tag:"ABN",review:"6.19",q:`<div>How many chromosomes in total are shown in this karyotype?</div>${img}`,ans,dist:fillDist(ans,["44","45","46","47","48","23"]),sol:readSol,hint:"22 pairs + sex chromosomes; look for an extra or missing one."};
+  }
+  const st=[
+   [c.female,"The person is female"],[!c.female,"The person is male"],
+   [c.tot===46,"The person has a total of 46 chromosomes"],[c.tot===47,"The person has a total of 47 chromosomes"],[c.tot===45,"The person has a total of 45 chromosomes"],
+   [c.t21,"The person has a trisomy of an autosome"],[c.id==="T"||c.id==="K","The person has a sex chromosome difference"],
+   [c.id==="T","The person has a monosomy"],[c.id==="K"||c.id==="D","The person has a trisomy"],
+   [c.id==="F"||c.id==="M","The person's karyotype is typical (euploid)"]];
+  const tr=SH(st.filter(x=>x[0])), fa=SH(st.filter(x=>!x[0]));
+  return {kind:"vis",tag:"ABN",review:"6.19",q:`<div>A pregnant person has prenatal genetic testing. Based on the fetus' karyotype below, which statement is correct?</div>${img}`,ans:tr[0][1],dist:fa.slice(0,4).map(x=>x[1]),sol:readSol,hint:"Count, check pair 21, then check the sex pair."};
+}
+
+// ---- cell cycle pie ----
+function genCyclePie(){
+  const segs=[["G1",0.42],["S",0.28],["G2",0.18],["M",0.12]];
+  const letters=SH(["A","B","C","D"]); const L={};segs.forEach((g,i)=>L[g[0]]=letters[i]);
+  const rot=RI(0,359);
+  const cx=160,cy=104,R=84,r=46;
+  let s="",a0=rot;
+  const pt=(a,rr)=>[cx+rr*Math.cos((a-90)*Math.PI/180),cy+rr*Math.sin((a-90)*Math.PI/180)];
+  const fills={G1:"#2a4d6e",S:"#3d6b4f",G2:"#5a4a7a",M:"#7a4a4a"};
+  segs.forEach(([k,f])=>{const a1=a0+f*360,big=f>0.5?1:0;const p0=pt(a0,R),p1=pt(a1,R),q1=pt(a1,r),q0=pt(a0,r);
+    s+=`<path d="M${p0} A${R},${R} 0 ${big} 1 ${p1} L${q1} A${r},${r} 0 ${big} 0 ${q0} Z" fill="${fills[k]}" stroke="#0e1620" stroke-width="2.5"/>`;
+    const m=pt((a0+a1)/2,(R+r)/2);s+=`<text x="${m[0]}" y="${m[1]+6}" font-size="18" font-weight="800" text-anchor="middle" fill="#fff">${L[k]}</text>`;a0=a1;});
+  // direction arrow
+  const aa=rot-14,pA=pt(aa,R+12),pB=pt(rot+6,R+12),h=pt(rot+6,R+12);
+  s+=`<path d="M${pA} A${R+12},${R+12} 0 0 1 ${pB}" stroke="#ffd36e" stroke-width="2.5" fill="none"/>`;
+  const t1=pt(rot+6,R+5),t2=pt(rot+6,R+19),tip=pt(rot+13,R+12);
+  s+=`<polygon points="${t1} ${t2} ${tip}" fill="#ffd36e"/>`;
+  const img=svgWrap(320,208,s);
+  const T=[`DNA is replicated during stage ${L.S}`,`Mitosis and cytokinesis happen during stage ${L.M}`,`Each chromosome has two chromatids during stage ${L.G2}`,`Stages ${L.G1}, ${L.S}, and ${L.G2} together make up interphase`,`A cell is smaller at stage ${L.G1} than at stage ${L.G2}`,`The cell grows and does its normal job in stage ${L.G1}`];
+  const F=[`DNA is replicated during stage ${PK([L.G1,L.G2,L.M])}`,`Cell division takes place during stage ${PK([L.G1,L.S,L.G2])}`,`Each chromosome has two chromatids during stage ${L.G1}`,`Stages ${letters.slice().sort().join(", ")} together make up interphase`,`A cell is larger at stage ${L.G1} than at stage ${L.G2}`,`Nothing happens in the cell during stages ${L.G1} and ${L.G2}`,`Sister chromatids separate during stage ${L.S}`,`The cell spends the most time in stage ${L.M}`];
+  return {kind:"vis",tag:"CYCLE",review:"6.7",q:`<div>Below is a simplified diagram of the eukaryotic cell cycle (arrow = direction). Which statement is most accurate?</div>${img}`,ans:PK(T),dist:SH(F).slice(0,4),
+    sol:`Biggest slice = <b>G1</b> (${L.G1}) → then <b>S</b> (${L.S}, DNA replication) → <b>G2</b> (${L.G2}, 2 chromatids per chromosome, cell larger) → smallest slice <b>M</b> (${L.M}, mitosis + cytokinesis). G1 + S + G2 = interphase.`,hint:"Find M first: it's the smallest slice. Then follow the arrow."};
+}
+
+// ---- enzyme models ----
+function genEnzModel(){
+  const kinds={comp:"Competitive inhibition",non:"Noncompetitive inhibition",lock:"The lock-and-key model of binding",ind:"The induced fit model of binding",den:"Denaturation"};
+  const k=PK(Object.keys(kinds));
+  const EZ="#7d8ea8", SUB="#f2b84b", INH="#e2586a";
+  const enz=(ox,oy,opt)=>{opt=opt||{};const nw=opt.wide?38:28,nd=opt.deep||24,skew=opt.skew||0;
+    const x1=ox+50-nw/2,x2=ox+50+nw/2;
+    let d=`M${ox},${oy+90} L${ox},${oy+10} Q${ox},${oy} ${ox+10},${oy} L${x1},${oy} L${x1+skew},${oy+nd} L${x2-skew*2},${oy+nd} L${x2},${oy} L${ox+90},${oy} Q${ox+100},${oy} ${ox+100},${oy+10} L${ox+100},${oy+90} Z`;
+    if(opt.closed) d=`M${ox},${oy+90} L${ox},${oy+10} Q${ox},${oy} ${ox+10},${oy} L${x1-4},${oy} Q${x1-6},${oy-14} ${x1+6},${oy-16} L${x1+4},${oy+nd} L${x2-4},${oy+nd} L${x2-6},${oy-16} Q${x2+6},${oy-14} ${x2+4},${oy} L${ox+90},${oy} Q${ox+100},${oy} ${ox+100},${oy+10} L${ox+100},${oy+90} Z`;
+    let s=`<path d="${d}" fill="${EZ}" stroke="#c9d6e6" stroke-width="1.5"/>`;
+    if(opt.allo) s+=`<path d="M${ox+100},${oy+50} L${ox+86},${oy+58} L${ox+100},${oy+66} Z" fill="#0e1620"/>`;
+    return s;};
+  const sub=(x,y,w,col,shape)=>shape==="round"?`<rect x="${x}" y="${y}" width="${w}" height="26" rx="10" fill="${col}"/>`:`<rect x="${x}" y="${y}" width="${w}" height="26" rx="2" fill="${col}"/>`;
+  const arrow=`<path d="M150,90 L172,90" stroke="#ffd36e" stroke-width="3"/><polygon points="172,84 182,90 172,96" fill="#ffd36e"/>`;
+  let p1="",p2="";const oy=60;
+  if(k==="lock"){p1=enz(25,oy)+sub(61,14,28,SUB);p2=enz(205,oy)+sub(241,oy-2,28,SUB);}
+  if(k==="ind"){p1=enz(25,oy,{wide:true,deep:18})+sub(61,14,28,SUB,"round");p2=enz(205,oy,{closed:true})+sub(241,oy-4,28,SUB,"round")+`<path d="M232,40 l6,8 M278,40 l-6,8" stroke="#ffd36e" stroke-width="2"/>`;}
+  if(k==="comp"){p1=enz(25,oy)+sub(61,oy-2,28,INH)+sub(110,18,28,SUB);p2=enz(205,oy)+sub(241,oy-2,28,INH)+sub(290,18,28,SUB)+`<path d="M286,14 l14,14 M300,14 l-14,14" stroke="#ff4d4d" stroke-width="3"/>`;}
+  if(k==="non"){p1=enz(25,oy,{allo:true})+sub(61,14,28,SUB)+`<rect x="130" y="${oy+48}" width="16" height="20" rx="3" fill="${INH}"/>`;
+     p2=enz(205,oy,{deep:14,skew:8})+`<rect x="292" y="${oy+48}" width="16" height="20" rx="3" fill="${INH}"/>`+sub(241,12,28,SUB)+`<path d="M276,10 l14,14 M290,10 l-14,14" stroke="#ff4d4d" stroke-width="3"/>`;}
+  if(k==="den"){p1=enz(25,oy)+sub(61,14,28,SUB);
+     p2=`<path d="M200,${oy+70} q10,-40 20,-10 t20,0 t20,-20 t20,30 t20,-15 t15,10" stroke="${EZ}" stroke-width="9" fill="none" stroke-linecap="round"/>`+sub(250,14,28,SUB)+`<text x="160" y="76" font-size="11" text-anchor="middle" fill="#ffb36e">heat</text>`;}
+  const leg=`<g font-size="10" fill="#c9d6e6"><rect x="10" y="176" width="10" height="10" fill="${EZ}"/><text x="24" y="185">enzyme</text><rect x="80" y="176" width="10" height="10" fill="${SUB}"/><text x="94" y="185">substrate</text>${(k==="comp"||k==="non")?`<rect x="160" y="176" width="10" height="10" fill="${INH}"/><text x="174" y="185">other molecule</text>`:""}</g>`;
+  const img=svgWrap(320,194,p1+arrow+p2+leg);
+  const why={comp:"The other molecule sits IN the active site, so the substrate is blocked from binding → competitive inhibitor.",non:"The other molecule binds a separate (allosteric) site, which warps the active site so the substrate no longer fits → noncompetitive inhibitor.",lock:"The substrate fits a rigid active site that's already exactly its shape → lock-and-key.",ind:"The active site starts slightly off and then closes/molds around the substrate as it binds → induced fit.",den:"The enzyme loses its folded 3-D shape (and active site) → denaturation."};
+  return {kind:"vis",tag:"ENZ",review:k==="lock"||k==="ind"?"5.5":k==="den"?"5.9":"5.4",q:`<div>The image below shows a simplified diagram of an enzyme. This image best represents…</div>${img}`,ans:kinds[k],dist:Object.keys(kinds).filter(x=>x!==k).map(x=>kinds[x]),sol:why[k],hint:"Where does the extra molecule bind? Does the active site change shape?"};
+}
+
+// ---- energy diagram ----
+function genEnergy(){
+  const exo=Math.random()<0.7;
+  const yR=110,yP=exo?156:90,yHi=exo?30:22,yLo=exo?78:62,base=186;
+  const curve=(peak,dash)=>`<path d="M28,${yR} L88,${yR} C 120,${yR} 125,${peak} 150,${peak} C 175,${peak} 185,${yP} 220,${yP} L300,${yP}" stroke="${dash?"#7ee0a0":"#ff9aa8"}" stroke-width="3" fill="none" ${dash?'stroke-dasharray="7 5"':""}/>`;
+  let s=`<line x1="20" y1="${base}" x2="310" y2="${base}" stroke="#9fb6cc"/><line x1="20" y1="${base}" x2="20" y2="10" stroke="#9fb6cc"/><text x="12" y="100" font-size="10" fill="#9fb6cc" transform="rotate(-90 12 100)" text-anchor="middle">Energy</text><text x="165" y="200" font-size="10" fill="#9fb6cc" text-anchor="middle">Reaction progress →</text>`;
+  s+=`<line x1="88" y1="${yR}" x2="300" y2="${yR}" stroke="#56677a" stroke-dasharray="3 4"/><line x1="150" y1="${yHi}" x2="215" y2="${yHi}" stroke="#56677a" stroke-dasharray="3 4"/><line x1="150" y1="${yLo}" x2="215" y2="${yLo}" stroke="#56677a" stroke-dasharray="3 4"/>`;
+  s+=curve(yHi,false)+curve(yLo,true);
+  s+=`<text x="232" y="22" font-size="10" fill="#ff9aa8">— without enzyme</text><text x="232" y="36" font-size="10" fill="#7ee0a0">- - with enzyme</text>`;
+  const arrows={aNo:[172,yR,yHi],aYes:[136,yR,yLo],red:[204,yLo,yHi],dG:[285,yR,yP],react:[50,base,yR]};
+  const nums=SH([1,2,3,4,5]);const N={};Object.keys(arrows).forEach((k,i)=>N[k]=nums[i]);
+  const arr=(x,y1,y2,n)=>{const up=y2<y1;const tip=up?y2+1:y2-1;return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${up?y2+7:y2-7}" stroke="#ffd36e" stroke-width="2"/><polygon points="${x-4},${up?y2+8:y2-8} ${x+4},${up?y2+8:y2-8} ${x},${tip}" fill="#ffd36e"/><circle cx="${x+11}" cy="${(y1+y2)/2}" r="8" fill="#0e1620" stroke="#ffd36e"/><text x="${x+11}" y="${(y1+y2)/2+3.5}" font-size="10" font-weight="700" text-anchor="middle" fill="#ffd36e">${n}</text>`;};
+  Object.entries(arrows).forEach(([k,v])=>s+=arr(v[0],v[1],v[2],N[k]));
+  const img=svgWrap(320,206,s);
+  const Q={aYes:"the activation energy of the reaction WITH the enzyme",aNo:"the activation energy of the reaction WITHOUT the enzyme",red:"how much the enzyme lowers the activation energy",dG:`the overall energy ${exo?"released":"absorbed"} by the reaction (which the enzyme does not change)`,react:"the energy stored in the reactants before the reaction"};
+  const k=PK(Object.keys(Q));
+  return {kind:"vis",tag:"ENZ",review:"5.6",q:`<div>Which numbered arrow represents <b>${Q[k]}</b>?</div>${img}`,ans:`Arrow ${N[k]}`,dist:[1,2,3,4,5].filter(x=>x!==N[k]).map(x=>`Arrow ${x}`),
+   sol:`Activation energy is measured from the <b>reactants' level up to the top of the hump</b>. Arrow ${N.aNo} = without enzyme (tall hump), Arrow ${N.aYes} = with enzyme (low hump), Arrow ${N.red} = the difference between them, Arrow ${N.dG} = reactants → products (the same with or without enzyme), Arrow ${N.react} = energy of the reactants.`,hint:"Activation energy starts at the reactants' level, not at zero."};
+}
+
+// ---- organelles ----
+function genOrganelle(){
+  const mito=Math.random()<0.55;
+  const letters=SH(["A","B","C","D","E"]);
+  let s="",pts;
+  if(mito){
+    s+=`<ellipse cx="170" cy="104" rx="128" ry="66" fill="#5b3550" stroke="#e7a0c0" stroke-width="3"/><ellipse cx="170" cy="104" rx="116" ry="55" fill="#8a4a64" stroke="#ffb8d6" stroke-width="2.5"/>`;
+    for(const [x,top] of [[90,1],[118,0],[146,1],[174,0],[202,1],[230,0],[256,1]]){const y=top?52:120;s+=`<rect x="${x-6}" y="${y}" width="12" height="38" rx="6" fill="#5b3550" stroke="#ffb8d6" stroke-width="2.5"/>`;}
+    pts={cyto:[34,30],outer:[170,38],ims:[48,104],inner:[152,75],matrix:[190,104]};
+  } else {
+    s+=`<ellipse cx="170" cy="104" rx="130" ry="66" fill="#1f5a35" stroke="#a8e6a0" stroke-width="3"/><ellipse cx="170" cy="104" rx="124" ry="60" fill="#2e7d4a" stroke="#c9f5c0" stroke-width="1.5"/>`;
+    for(const gx of [100,170,240]){for(let i=0;i<4;i++){const y=78+i*15;s+=`<rect x="${gx-24}" y="${y}" width="48" height="12" rx="6" fill="#bfe6a5" stroke="#174d2a" stroke-width="2.5"/>`;}}
+    s+=`<path d="M124,110 L146,110 M194,100 L216,100" stroke="#174d2a" stroke-width="3"/>`;
+    pts={cyto:[34,30],outer:[170,38],stroma:[136,150],tmem:[217,99],tspace:[240,114]};
+  }
+  const keys=Object.keys(pts);const LB={};keys.forEach((k,i)=>LB[k]=letters[i]);
+    const order=keys.filter(k=>k!=="cyto").sort((a,b)=>pts[a][1]-pts[b][1]);order.unshift("cyto");
+  const slots=[[16,14],[304,30],[304,82],[304,134],[304,186]];
+  order.forEach((k,i)=>{const [px,py]=pts[k];let [lx,ly]=slots[i];
+    s+=`<line x1="${px}" y1="${py}" x2="${lx<100?lx+9:lx-9}" y2="${ly}" stroke="#ffd36e" stroke-width="1.3"/><circle cx="${px}" cy="${py}" r="2.5" fill="#ffd36e"/><circle cx="${lx}" cy="${ly}" r="9" fill="#0e1620" stroke="#ffd36e"/><text x="${lx}" y="${ly+4}" font-size="11" font-weight="800" text-anchor="middle" fill="#ffd36e">${LB[k]}</text>`;});
+  const img=svgWrap(320,208,s);
+  const Q=mito?[
+    ["matrix","the Krebs cycle takes place","RESP","5.11"],["matrix","pyruvate is converted to acetyl-CoA","RESP","5.11"],["inner","the electron transport chain proteins and ATP synthase are found","RESP","5.13"],
+    ["ims","H⁺ ions build up during the electron transport chain","RESP","5.13"],["cyto","glycolysis takes place","RESP","5.11"],["cyto","fermentation takes place","FERM","5.15"],["outer","the smooth outer boundary of the organelle is","RESP","5.14"]]
+   :[["stroma","the Calvin cycle takes place","PHOTO","5.18"],["stroma","carbon fixation happens","PHOTO","5.18"],["tmem","the photosystems containing chlorophyll are embedded","PHOTO","5.18"],
+    ["tspace","H⁺ ions build up during the light-dependent reactions","PHOTO","5.18"],["cyto","glycolysis takes place","RESP","5.11"],["outer","the outer boundary of the chloroplast is","PHOTO","5.18"]];
+  const q=PK(Q);
+  const names=mito?{cyto:"cytoplasm (outside)",outer:"outer membrane",ims:"intermembrane space",inner:"inner membrane (cristae)",matrix:"matrix"}:{cyto:"cytoplasm (outside)",outer:"outer membrane",stroma:"stroma",tmem:"thylakoid membrane",tspace:"thylakoid space (inside a thylakoid)"};
+  return {kind:"vis",tag:q[2],review:q[3],q:`<div>The diagram shows a ${mito?"mitochondrion":"chloroplast"}. In which labeled region is it true that <b>${q[1]}</b>?</div>${img}`,ans:`Region ${LB[q[0]]}`,dist:keys.filter(k=>k!==q[0]).map(k=>`Region ${LB[k]}`),
+    sol:`Region ${LB[q[0]]} = <b>${names[q[0]]}</b>.<br>`+keys.map(k=>`${LB[k]} = ${names[k]}`).join(" · "),hint:mito?"Matrix = center. Intermembrane space = the thin gap between membranes.":"Stroma = fluid around the stacks. Thylakoid space = inside each disc."};
+}
+const VIS_GENS=[[genPhase,0.32],[genKaryo,0.2],[genCyclePie,0.14],[genEnzModel,0.12],[genEnergy,0.1],[genOrganelle,0.12]];
+function pickW(list){let t=list.reduce((a,b)=>a+b[1],0),r=Math.random()*t;for(const [f,w] of list){r-=w;if(r<=0)return f;}return list[0][0];}
+
+// ===== STUDY BUDDY: 9 forms =====
+const FORMS=[
+ {name:"Glucie",lv:1,col:"#ffd166",col2:"#ffb703",desc:"a tiny glucose blob"},
+ {name:"Pyruvy",lv:3,col:"#ff9f43",col2:"#e8590c",desc:"split in half and twice as eager"},
+ {name:"Mito Mite",lv:5,col:"#ff6b9d",col2:"#c2255c",desc:"folded cristae, cranking out ATP"},
+ {name:"ATP Sprite",lv:8,col:"#ffe14d",col2:"#f59f00",desc:"crackling with phosphate energy"},
+ {name:"Chloro Knight",lv:11,col:"#4cd97b",col2:"#2b8a3e",desc:"armored in thylakoid plate"},
+ {name:"Spindle Beast",lv:15,col:"#a66bff",col2:"#6741d9",desc:"horned and wreathed in spindle fire"},
+ {name:"Centro Seraph",lv:18,col:"#5ce1e6",col2:"#1098ad",desc:"haloed, with chromatid wings"},
+ {name:"Meiosis Wyrm",lv:21,col:"#ff4fd8",col2:"#a61e9e",desc:"a crossing-over dragon"},
+ {name:"Omnicyte",lv:25,col:"#8c7bff",col2:"#ff6bd5",desc:"the whole cell cycle, made cosmic"}
+];
+let _bid=0;
+function lighten(h,a){const n=parseInt(h.slice(1),16);const r=n>>16,g=n>>8&255,b=n&255;const m=x=>Math.round(x+(255-x)*a);return `rgb(${m(r)},${m(g)},${m(b)})`;}
+function formIndex(lv){let f=0;FORMS.forEach((F,i)=>{if(lv>=F.lv)f=i;});return f;}
+function buddySVG(stage,mood){
+  const F=FORMS[stage], id="b"+(++_bid), sad=mood==="sad";
+  const c=F.col,c2=F.col2;
+  let back="",body="",front="";
+  const bodyPath="M100,58 C140,56 156,86 156,116 C156,148 132,166 100,166 C68,166 44,148 44,116 C44,86 60,60 100,58 Z";
+  // ---- behind-body features ----
+  if(stage===8){
+    back+=`<g class="spinslow" style="transform-origin:100px 112px">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const a=i*30;return `<path d="M100,112 L${100+96*Math.cos(a*Math.PI/180)},${112+96*Math.sin(a*Math.PI/180)} L${100+96*Math.cos((a+10)*Math.PI/180)},${112+96*Math.sin((a+10)*Math.PI/180)} Z" fill="hsl(${i*30},90%,65%)" opacity=".28"/>`}).join("")}</g>`;
+  }
+  if(stage>=5){
+    back+=`<g class="flicker">${[-60,-30,0,30,60].map((a,i)=>`<path transform="rotate(${a} 100 112)" d="M86,70 C80,40 100,30 100,6 C104,28 124,40 114,70 Z" fill="${i%2?"#ff922b":"#ff4d4d"}" opacity=".75"/>`).join("")}</g>`;
+  }
+  if(stage===6){ // chromatid X wings
+    for(const s of [-1,1]){back+=`<g transform="translate(${100+s*70},100) scale(${s},1)"><g class="flap" style="transform-origin:-20px 0"><rect x="-6" y="-48" width="22" height="96" rx="11" fill="${c}" opacity=".9" transform="rotate(28)"/><rect x="-6" y="-48" width="22" height="96" rx="11" fill="${c2}" opacity=".9" transform="rotate(-28)"/><circle r="7" fill="#fff"/></g></g>`;}
+  }
+  if(stage>=7){
+    for(const s of [-1,1]){back+=`<g transform="translate(100,100) scale(${s},1)"><g class="flap" style="transform-origin:30px 0"><path d="M30,0 C60,-70 110,-80 98,-40 C120,-40 118,-10 96,-6 C112,10 100,30 82,22 C76,40 56,36 46,22 Z" fill="${stage===8?"url(#"+id+"g)":c2}" stroke="#fff3" stroke-width="2"/><path d="M34,0 L96,-38 M38,6 L94,-6 M44,14 L82,20" stroke="#fff5" stroke-width="2"/></g></g>`;}
+    back+=`<path d="M136,150 C170,170 186,150 178,128 L188,124 L176,112 L168,128 C176,146 160,156 140,140 Z" fill="${stage===8?"url(#"+id+"g)":c}"/>`;
+  }
+  if(stage>=6){back+=`<ellipse class="bob" cx="100" cy="30" rx="34" ry="9" fill="none" stroke="#ffe066" stroke-width="5" filter="url(#${id}glow)"/>`;}
+  if(stage>=5){ // horns
+    const hs=stage>=7?1.35:1;
+    for(const s of [-1,1]) back+=`<path transform="translate(${100+s*30},70) scale(${s*hs},${hs})" d="M-8,4 C-4,-20 6,-34 20,-40 C10,-26 8,-10 10,6 Z" fill="${stage===8?"#fff":"#f1e3c6"}" stroke="#0003" stroke-width="1.5"/>`;
+  }
+  // ---- body ----
+  const fill=stage===8?`url(#${id}g)`:`url(#${id}b)`;
+  body+=`<path d="${bodyPath}" fill="${fill}" stroke="${c2}" stroke-width="3"/>`;
+  if(stage===8){body+=`<g clip-path="url(#${id}c)">${Array.from({length:22},(_,i)=>`<circle cx="${50+((i*37)%100)}" cy="${64+((i*53)%100)}" r="${i%4?1.2:2.2}" fill="#fff" opacity=".9"/>`).join("")}<path d="M50,120 C80,90 120,140 150,104" stroke="#fff6" stroke-width="6" fill="none"/></g>`;}
+  if(stage>=2&&stage<8){ // pattern
+    if(stage===2) body+=`<g clip-path="url(#${id}c)" stroke="${c2}" stroke-width="5" fill="none" opacity=".5"><path d="M40,140 q10,-14 20,0 t20,0 t20,0 t20,0 t20,0 t20,0"/><path d="M40,152 q10,-14 20,0 t20,0 t20,0 t20,0 t20,0 t20,0"/></g>`;
+    else body+=`<g clip-path="url(#${id}c)" opacity=".35">${[0,1,2,3].map(i=>`<circle cx="${62+i*26}" cy="${150-(i%2)*8}" r="7" fill="${c2}"/>`).join("")}</g>`;
+  }
+  if(stage>=1){ // arms + feet
+    body+=`<ellipse cx="44" cy="${sad?128:118}" rx="11" ry="16" fill="${fill}" stroke="${c2}" stroke-width="3" transform="rotate(${sad?10:-30} 44 118)"/><ellipse cx="156" cy="${sad?128:118}" rx="11" ry="16" fill="${fill}" stroke="${c2}" stroke-width="3" transform="rotate(${sad?-10:30} 156 118)"/>`;
+    body+=`<ellipse cx="78" cy="166" rx="16" ry="8" fill="${c2}"/><ellipse cx="122" cy="166" rx="16" ry="8" fill="${c2}"/>`;
+  }
+  if(stage>=3&&stage<8){ // bolt + antennae
+    body+=`<path d="M104,72 L92,94 L102,94 L96,112 L112,88 L102,88 L108,72 Z" fill="#fff8" />`;
+    front+=`<path d="M86,60 C80,40 70,34 64,30 M114,60 C120,40 130,34 136,30" stroke="${c2}" stroke-width="3" fill="none"/><circle cx="64" cy="30" r="6" fill="#fff59d" filter="url(#${id}glow)"/><circle cx="136" cy="30" r="6" fill="#fff59d" filter="url(#${id}glow)"/>`;
+  }
+  if(stage>=4&&stage<7){ // helmet
+    front+=`<path d="M52,92 C54,52 146,52 148,92 C130,80 70,80 52,92 Z" fill="#cfd8e3" stroke="#7b8794" stroke-width="3"/><path d="M100,54 C96,36 104,24 120,18 C112,30 112,42 104,56 Z" fill="${stage===4?"#4cd97b":c2}"/>`;
+  }
+  if(stage===7) front+=`<path d="M70,62 L78,46 L86,60 L94,42 L102,58 L110,42 L118,60 L126,46 L132,62" fill="${c2}" stroke="#fff4"/>`;
+  // ---- face ----
+  const ey=108;
+  if(sad){
+    front+=`<ellipse cx="80" cy="${ey}" rx="9" ry="10" fill="#1a1423"/><ellipse cx="120" cy="${ey}" rx="9" ry="10" fill="#1a1423"/><circle cx="83" cy="${ey-3}" r="3" fill="#fff"/><circle cx="123" cy="${ey-3}" r="3" fill="#fff"/>`;
+    front+=`<path d="M68,92 L90,98 M132,92 L110,98" stroke="#1a1423" stroke-width="4" stroke-linecap="round"/><path d="M86,140 Q100,128 114,140" stroke="#1a1423" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M74,120 q-4,10 0,14 q4,-4 0,-14" fill="#74c0fc"/>`;
+  } else {
+    front+=`<ellipse cx="80" cy="${ey}" rx="10" ry="12" fill="#1a1423"/><ellipse cx="120" cy="${ey}" rx="10" ry="12" fill="#1a1423"/><circle cx="84" cy="${ey-4}" r="4" fill="#fff"/><circle cx="124" cy="${ey-4}" r="4" fill="#fff"/><circle cx="77" cy="${ey+4}" r="1.8" fill="#fff"/><circle cx="117" cy="${ey+4}" r="1.8" fill="#fff"/>`;
+    front+=`<path d="M86,130 Q100,144 114,130" stroke="#1a1423" stroke-width="4" fill="${stage>=5?"#ff6b6b":"none"}" stroke-linecap="round"/>`;
+  }
+  front+=`<ellipse cx="66" cy="126" rx="9" ry="5" fill="#ff6b9d" opacity=".45"/><ellipse cx="134" cy="126" rx="9" ry="5" fill="#ff6b9d" opacity=".45"/>`;
+  if(stage===8){ // orbiting symbols
+    const sym=[["⚡","#ffe14d"],["🧬",""],["🌿",""],["✖","#ff7aa8"]];
+    front+=`<g class="spin" style="transform-origin:100px 112px"><ellipse cx="100" cy="112" rx="92" ry="92" fill="none" stroke="#fff3" stroke-dasharray="4 6"/>${sym.map((s,i)=>{const a=i*90;return `<text x="${100+92*Math.cos(a*Math.PI/180)}" y="${118+92*Math.sin(a*Math.PI/180)}" font-size="20" text-anchor="middle" fill="${s[1]||"#fff"}">${s[0]}</text>`}).join("")}</g>`;
+  }
+  const defs=`<defs><radialGradient id="${id}b" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="${lighten(c,.55)}"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="${c2}"/></radialGradient>
+  <radialGradient id="${id}g" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#ffd6f6"/><stop offset=".3" stop-color="#8c7bff"/><stop offset=".7" stop-color="#3b1d8f"/><stop offset="1" stop-color="#0b0330"/></radialGradient>
+  <clipPath id="${id}c"><path d="${bodyPath}"/></clipPath><filter id="${id}glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  return `<svg viewBox="-20 -26 240 222" xmlns="http://www.w3.org/2000/svg">${defs}${back}${body}${front}</svg>`;
+}
+
+// ===== STATE =====
+const KEY="studymaster_bio56_v1";
+const EXAM_N=20;
+const $=s=>document.querySelector(s);
+function defState(){return {xp:0,streak:0,best:0,answered:0,correct:0,rounds:0,day:{last:"",n:0},items:{},tags:{},exams:[],lastExam:null,exam:null,recent:[],sound:true};}
+let S=defState();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(defState(),JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+// ===== LEVELS =====
+const need=L=>60+30*L;
+function lvInfo(xp){let L=1,x=xp;while(x>=need(L)){x-=need(L);L++;}return {L,into:x,need:need(L)};}
+function xpForLevel(L){let t=0;for(let i=1;i<L;i++)t+=need(i);return t;}
+
+// ===== SOUND =====
+let AC=null;
+function ac(){if(!S.sound)return null;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();}catch(e){return null;}return AC;}
+function tone(f,d,type,vol,when,f2){const a=ac();if(!a)return;const t=a.currentTime+(when||0);const o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.15,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+0.05);}
+function noise(d,vol,when){const a=ac();if(!a)return;const t=a.currentTime+(when||0);const b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);const s=a.createBufferSource();s.buffer=b;const g=a.createGain();g.gain.value=vol||0.3;const f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=900;s.connect(f).connect(g).connect(a.destination);s.start(t);}
+const SFX={
+ right(st){const b=523*Math.pow(2,Math.min(st,24)/12);tone(b,.12,"triangle",.14);tone(b*1.5,.18,"triangle",.12,.08);},
+ wrong(){tone(150,.3,"sawtooth",.08,0,90);},
+ tick(i){tone(900+i*40,.04,"sine",.05);},
+ bonus(){[0,4,7,12,16].forEach((s,i)=>tone(523*Math.pow(2,s/12),.18,"square",.07,i*.07));},
+ level(){[0,4,7,12].forEach((s,i)=>tone(392*Math.pow(2,s/12),.25,"triangle",.14,i*.11));tone(784,.6,"triangle",.12,.5);},
+ charge(d){tone(180,d,"sawtooth",.05,0,1400);tone(90,d,"sine",.1,0,500);},
+ flip(i){tone(600+i*30,.05,"square",.04);},
+ boom(){noise(1.2,.5);tone(70,.9,"sine",.3,0,30);},
+ fanfare(){[[0,.0],[4,.15],[7,.3],[12,.45],[7,.62],[12,.75]].forEach(([s,w])=>tone(523*Math.pow(2,s/12),.3,"square",.08,w));tone(1046,.9,"triangle",.13,.9);}
+};
+
+// ===== ITEMS =====
+function bankItem(i){const b=BANK[i];return {id:"b"+i,kind:"bank",tag:b[0],review:b[1],q:b[2],ans:b[3],dist:b.slice(4,8),sol:b[8]};}
+function finalize(it){it.opts=SH([it.ans,...it.dist.slice(0,4)]);it.ci=it.opts.indexOf(it.ans);return it;}
+function genItem(kind){for(let t=0;t<20;t++){const it=pickW(kind==="calc"?CALC_GENS:VIS_GENS)();if(new Set([it.ans,...it.dist]).size===5)return finalize(it);}return finalize(pickW(VIS_GENS)());}
+function bankWeight(i){const st=S.items["b"+i];if(!st)return 3;if(st.lastWrong)return 4+st.miss;if(st.run>=2)return .3;return 1.3;}
+function pickBank(exclude){const ex=new Set([...S.recent,...(exclude||[])]);let tot=0;const w=BANK.map((b,i)=>{const v=ex.has("b"+i)?0:bankWeight(i);tot+=v;return v;});let r=Math.random()*tot;for(let i=0;i<w.length;i++){r-=w[i];if(r<=0)return i;}return RI(0,BANK.length-1);}
+function trainItem(used){const r=Math.random();if(r<0.65)return finalize(bankItem(pickBank(used)));if(r<0.8)return genItem("calc");return genItem("vis");}
+function record(it,ok){
+  S.answered++;if(ok)S.correct++;
+  const T=S.tags[it.tag]||(S.tags[it.tag]={a:0,c:0});T.a++;if(ok)T.c++;
+  if(it.kind==="bank"){const st=S.items[it.id]||(S.items[it.id]={a:0,miss:0,run:0,lastWrong:false});st.a++;if(ok){st.run++;st.lastWrong=false;}else{st.miss++;st.run=0;st.lastWrong=true;}
+    S.recent=S.recent.filter(x=>x!==it.id);S.recent.push(it.id);if(S.recent.length>25)S.recent.shift();}
+  const td=new Date().toDateString(),yd=new Date(Date.now()-864e5).toDateString();
+  if(S.day.last!==td){S.day.n=S.day.last===yd?S.day.n+1:1;S.day.last=td;}
+}
+
+// ===== ANIM QUEUE =====
+let Q=Promise.resolve();
+function enqueue(fn){Q=Q.then(()=>new Promise(res=>{try{fn(res);}catch(e){console.error(e);res();}}));return Q;}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+// ===== UI: HOME/HUD =====
+function setForm(){const f=FORMS[formIndex(lvInfo(S.xp).L)];document.documentElement.style.setProperty("--form",f.col);}
+function renderHome(){
+  const I=lvInfo(S.xp),fi=formIndex(I.L),F=FORMS[fi];setForm();
+  $("#hbud").innerHTML=buddySVG(fi,"happy");
+  $("#hname").textContent=F.name;$("#hdesc").textContent=F.desc;
+  $("#hlv").textContent=I.L;$("#hxp").textContent=`${I.into} / ${I.need} XP`;
+  $("#hfill").style.width=(I.into/I.need*100)+"%";
+  const ne=$("#nextevo");
+  if(fi<FORMS.length-1){const N=FORMS[fi+1];const away=xpForLevel(N.lv)-S.xp;ne.style.display="flex";
+    ne.innerHTML=`<div class="sil">${buddySVG(fi+1,"happy")}</div><div><div class="q">???</div><div class="sub">Next evolution · <b>${away} XP</b> away · Lv ${N.lv}</div></div>`;}
+  else ne.innerHTML=`<div style="font-size:30px">🌌</div><div><div class="q" style="letter-spacing:0">FINAL FORM</div><div class="sub">Keep training to stay sharp.</div></div>`;
+  $("#exambtn").textContent=S.exam?`📝 Resume Practice Exam (${S.exam.ans.filter(a=>a!==null).length}/${EXAM_N})`:`📝 Practice Exam · ${EXAM_N} MCQ`;
+}
+function streakTier(s){if(s>=30)return ["🌌","Godlike","#c77dff","linear-gradient(90deg,#ff4d4d,#ffd43b,#51cf66,#4dabf7,#cc5de8)"];if(s>=20)return ["⚡","Unstoppable","#74c0fc","linear-gradient(90deg,#4dabf7,#e599f7)"];if(s>=15)return ["💥","Inferno","#ff6b6b","linear-gradient(90deg,#ff3d3d,#ffa94d)"];if(s>=10)return ["☄️","Blazing","#ff922b","linear-gradient(90deg,#ff922b,#ffd43b)"];if(s>=5)return ["🔥","On Fire","#ffa94d","linear-gradient(90deg,#ffa94d,#ffe066)"];if(s>=2)return ["🔥","Heating Up","#ffd43b","#ffd43b88"];return ["·","streak","#8ea0b8","transparent"];}
+function renderHud(I){
+  I=I||lvInfo(S.xp);const fi=formIndex(I.L);
+  $("#rlv").textContent=I.L;$("#rxp").textContent=`${I.into}/${I.need}`;$("#rfill").style.width=(I.into/I.need*100)+"%";
+  const t=streakTier(S.streak),el=$("#streak");
+  el.innerHTML=`${t[0]} ${S.streak}<small>${t[1]} ×${mult(S.streak).toFixed(1)}</small>`;el.style.color=t[2];el.style.boxShadow=S.streak>=5?`0 0 ${Math.min(30,S.streak)}px ${t[2]}88`:"none";
+  $("#glow").style.background=t[3];$("#glow").style.boxShadow=S.streak>=5?`0 0 14px ${t[2]}`:"none";
+}
+function setMini(mood){const fi=formIndex(lvInfo(S.xp).L);$("#mbud").innerHTML=buddySVG(fi,mood||"happy");}
+const mult=s=>1+0.12*Math.min(s,25);
+
+// ===== NAV =====
+function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.body.classList.toggle("inround",v==="round"||v==="exam");
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));window.scrollTo(0,0);
+  if(v==="home")renderHome();if(v==="stats")renderStats();}
+
+// ===== TRAIN ROUND =====
+let R=null;
+function startRound(){ac();R={items:[],i:0,res:[],xp:0,used:[]};for(let k=0;k<10;k++){const it=trainItem(R.used);if(it.id)R.used.push(it.id);R.items.push(it);}
+  show("round");setMini();renderHud();renderQ();}
+function dotsHTML(){return R.items.map((_,k)=>`<i class="${k<R.res.length?(R.res[k]?"r":"w"):k===R.i?"cur":""}"></i>`).join("");}
+function metaFor(it){const T=TAGS[it.tag];return `${T.icon} Unit ${T.unit} · ${T.name}${it.kind==="calc"?" · 🧮":it.kind==="vis"?" · 🖼️":""}`;}
+function revBlock(key){const r=REVIEW[key];if(!r)return "";const [u,n]=key.split(".");return `<details><summary>📜 Full answer (Unit ${u} study guide #${n})</summary><div class="full"><div class="rq">${r.q}</div>${r.a}</div></details>`;}
+function renderQ(){
+  const it=R.items[R.i];
+  $("#dots").innerHTML=dotsHTML();
+  $("#qcard").innerHTML=`<div class="qmeta">Q${R.i+1}/10 · ${metaFor(it)}</div><div class="qtext">${it.q}</div>
+   <div class="opts">${it.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="L">${"ABCDE"[k]}</span><span>${o}</span></button>`).join("")}</div>
+   ${it.hint?`<button class="hintb" id="hintb">💡 Hint</button>`:""}<div id="fbw"></div>`;
+  document.querySelectorAll("#qcard .opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));
+  const hb=$("#hintb");if(hb)hb.onclick=()=>{hb.outerHTML=`<div class="sub" style="margin-top:10px">💡 ${it.hint}</div>`;};
+  window.scrollTo(0,0);
+}
+function answer(k,btn){
+  const it=R.items[R.i];if(R.res.length>R.i)return;
+  const ok=k===it.ci;R.res.push(ok);record(it,ok);
+  document.querySelectorAll("#qcard .opt").forEach((b,j)=>{b.disabled=true;if(j===it.ci)b.classList.add("good");else if(j===k)b.classList.add("bad");else b.classList.add("dim");});
+  const hb=$("#hintb");if(hb)hb.remove();
+  $("#fbw").innerHTML=`<div class="fb"><div class="v" style="color:${ok?"var(--good)":"var(--bad)"}">${ok?PK(["✅ Correct!","✅ Nailed it!","✅ Yes!","✅ Exactly."]):"❌ Not quite."}</div>${ok?"":`<div style="margin-bottom:6px">Answer: <b>${it.ans}</b></div>`}${it.sol}${revBlock(it.review)}</div><button class="next" id="nextb" disabled>${R.i<9?"Next →":"Finish round"}</button>`;
+  $("#nextb").onclick=()=>{if(R.i<9){R.i++;renderQ();}else endRound();};
+  $("#dots").innerHTML=dotsHTML();
+  if(ok){
+    const st=S.streak;S.streak++;if(S.streak>S.best)S.best=S.streak;
+    const base=it.kind==="bank"?10:it.kind==="vis"?12:15, gain=Math.round(base*mult(st));
+    const sp=document.createElement("div");sp.className="burst";btn.appendChild(sp);
+    SFX.right(S.streak);
+    const bud=$("#mbud");bud.classList.remove("hop");void bud.offsetWidth;bud.classList.add("hop");
+    gainXP(gain,btn,st>0?`×${mult(st).toFixed(1)} streak`:"");
+    if(S.streak%5===0){const bonus=S.streak*5;enqueue(done=>{banner(`🔥 ${S.streak} STREAK!`,`+${bonus} bonus XP`);SFX.bonus();setTimeout(()=>{done();},900);});gainXP(bonus,null,"");}
+  } else {
+    const lost=S.streak;S.streak=0;SFX.wrong();
+    $("#vign").classList.add("on");setTimeout(()=>$("#vign").classList.remove("on"),380);
+    setMini("sad");const bud=$("#mbud");bud.classList.remove("shake");void bud.offsetWidth;bud.classList.add("shake");
+    if(lost>=3){const l=$("#lost");l.textContent=`💔 ${lost}-streak lost (was ×${mult(lost).toFixed(1)})`;l.style.display="block";setTimeout(()=>l.style.display="none",1800);}
+    renderHud();setTimeout(()=>setMini("happy"),1600);
+  }
+  save();
+  enqueue(done=>{const nb=$("#nextb");if(nb)nb.disabled=false;done();});
+}
+function gainXP(gain,fromEl,sub){
+  R.xp+=gain;
+  enqueue(done=>{
+    const before=lvInfo(S.xp);S.xp+=gain;save();const after=lvInfo(S.xp);
+    const r=fromEl?fromEl.getBoundingClientRect():{left:innerWidth/2-20,top:innerHeight/2,width:40,height:20};
+    const fx=r.left+r.width/2,fy=r.top+r.height/2;
+    const fl=document.createElement("div");fl.className="float";fl.style.left=fx+"px";fl.style.top=(fy-30)+"px";fl.innerHTML=`+${gain} XP${sub?`<small>${sub}</small>`:""}`;document.body.appendChild(fl);setTimeout(()=>fl.remove(),1300);
+    const bar=$("#rfill").parentElement.getBoundingClientRect();
+    const n=Math.max(5,Math.min(14,Math.round(gain/6)));let landed=0;
+    for(let i=0;i<n;i++){const o=document.createElement("div");o.className="orb";document.body.appendChild(o);
+      const sx=fx+RI(-30,30),sy=fy+RI(-12,12),tx=bar.left+bar.width*(before.L===after.L?after.into/after.need:1),ty=bar.top+bar.height/2;
+      const cx=(sx+tx)/2+RI(-90,90),cy=Math.min(sy,ty)-RI(60,160);const t0=performance.now()+i*45,dur=560+RI(0,160);
+      const step=now=>{let p=(now-t0)/dur;if(p<0){o.style.left=sx+"px";o.style.top=sy+"px";requestAnimationFrame(step);return;}if(p>=1){o.remove();landed++;SFX.tick(landed);
+          const prog=landed/n;const I2=lvInfo(S.xp-gain+Math.round(gain*prog));if(I2.L===before.L)$("#rfill").style.width=(I2.into/I2.need*100)+"%";
+          if(landed===n){renderHud(after);const h=$(".hud");h.classList.remove("pulse2");void h.offsetWidth;h.classList.add("pulse2");
+            if(after.L>before.L){const oldF=formIndex(before.L),newF=formIndex(after.L);levelUp(before.L,after.L).then(()=>newF>oldF?evolve(oldF,newF):null).then(()=>{setMini();renderHud();done();});}
+            else setTimeout(done,150);}return;}
+        const e=1-Math.pow(1-p,2);const x=(1-e)*(1-e)*sx+2*(1-e)*e*cx+e*e*tx,y=(1-e)*(1-e)*sy+2*(1-e)*e*cy+e*e*ty;o.style.left=x+"px";o.style.top=y+"px";requestAnimationFrame(step);};
+      requestAnimationFrame(step);}
+  });
+}
+function banner(t,s){const b=$("#banner");b.innerHTML=`<div class="in">${t}<small>${s}</small></div>`;b.style.display="block";setTimeout(()=>b.style.display="none",1750);confetti(40);}
+function endRound(){
+  enqueue(done=>{
+  const c=R.res.filter(Boolean).length;let bonus=0,bl="";
+  if(c===10){bonus=50;bl="🏆 Perfect round! +50 XP";}else if(c>=8){bonus=20;bl="⭐ 8+ correct! +20 XP";}
+  S.rounds++;save();
+  const miss=R.items.map((it,k)=>[it,R.res[k]]).filter(x=>!x[1]);
+  $("#qcard").innerHTML=`<div class="qmeta">Round complete</div><div class="endscore">${c}/10</div><div class="dots">${R.res.map(x=>`<i class="${x?"r":"w"}"></i>`).join("")}</div>
+    <div class="endxp">+${R.xp+bonus} XP earned</div>${bl?`<div class="endbonus">${bl}</div>`:""}
+    ${miss.length?`<h2>Review your misses</h2><div class="list">${miss.map(([it])=>`<div class="it"><div>${it.q.replace(/<svg[\s\S]*?<\/svg>/,"<i>[diagram]</i>")}</div><div class="ca" style="color:var(--good);font-weight:700;margin-top:6px">✔ ${it.ans}</div></div>`).join("")}</div>`:""}
+    <button class="next" id="again">▶ Next round</button><button class="sec" id="home2">Back to buddy</button>`;
+  $("#dots").innerHTML="";
+  $("#again").onclick=startRound;$("#home2").onclick=()=>show("home");
+  window.scrollTo(0,0);
+  if(bonus){R.xp+=0;setTimeout(()=>{gainXP(bonus,$("#qcard .endscore"),bonus===50?"perfect!":"great round");R.xp-=bonus;if(bonus===50){confetti(160);SFX.fanfare();}},300);}
+  done();});
+}
+
+// ===== LEVEL UP / EVOLUTION =====
+function ovl(html,rc){const o=$("#ovl");o.style.setProperty("--rc",rc||"#ffd166");o.innerHTML=html;o.classList.add("on");return o;}
+function closeOvl(){const o=$("#ovl");o.classList.remove("on");o.className="";o.innerHTML="";}
+function levelUp(a,b){return new Promise(res=>{
+  const fi=formIndex(b);const F=FORMS[formIndex(a)];
+  ovl(`<div class="rays"></div><div class="rays r2"></div><div class="glowring"></div><div class="ovbud pop">${buddySVG(formIndex(a),"happy")}</div>
+   <div class="lvtitle">${"LEVEL UP!".split("").map((ch,i)=>`<span style="animation-delay:${.3+i*.07}s">${ch===" "?"&nbsp;":ch}</span>`).join("")}</div>
+   <div class="lvnums">Lv ${a} → <span style="color:var(--gold)">Lv ${b}</span></div><button class="ovbtn" style="animation-delay:1s" id="lvok">${formIndex(b)>formIndex(a)?"Hmm…?":"Awesome!"}</button>`,F.col);
+  SFX.level();confetti(120);
+  $("#lvok").onclick=()=>{closeOvl();res();};
+});}
+function evolve(oldF,newF){return new Promise(async res=>{
+  const A=FORMS[oldF],B=FORMS[newF],fin=newF===FORMS.length-1;
+  const o=ovl(`<div class="evtext" id="evt"></div><div class="ovbud" id="evb">${buddySVG(oldF,"happy")}</div><div class="evtext"></div>`,B.col);
+  o.style.background="#000";
+  const evt=$("#evt"),evb=$("#evb");
+  evt.textContent=`Wait… ${A.name} is reacting…`;
+  evb.classList.add("tremble");SFX.charge(2.6);
+  // sparks
+  let sparking=true;const sp=()=>{if(!sparking)return;const s=document.createElement("div");s.className="spark";const a=Math.random()*Math.PI*2,d=Math.max(innerWidth,innerHeight)*0.6;const cx=innerWidth/2,cy=innerHeight/2;s.style.left=(cx+Math.cos(a)*d)+"px";s.style.top=(cy+Math.sin(a)*d)+"px";s.style.position="fixed";o.appendChild(s);
+    s.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${-Math.cos(a)*d}px,${-Math.sin(a)*d}px)`,opacity:.2}],{duration:700,easing:"ease-in"}).onfinish=()=>s.remove();setTimeout(sp,40);};sp();
+  for(let k=0;k<4;k++){await wait(500);evb.style.animationDuration=(0.1-k*0.02)+"s";}
+  evt.textContent=`${A.name} is evolving!!`;o.classList.add("quake");
+  const sA=buddySVG(oldF,"happy"),sB=buddySVG(newF,"happy");evb.classList.remove("tremble");evb.classList.add("whitesil");
+  let gap=320;for(let k=0;k<14;k++){evb.innerHTML=k%2?sB:sA;SFX.flip(k);const r=document.createElement("div");r.className="ering";evb.appendChild(r);await wait(gap);gap=Math.max(50,gap*0.8);}
+  sparking=false;o.classList.remove("quake");
+  const W=$("#white");W.style.opacity=1;SFX.boom();await wait(500);
+  o.innerHTML=`<div class="rays ${fin?"rainbow":""}"></div><div class="rays r2 ${fin?"rainbow":""}"></div><div class="glowring"></div><div class="shock"></div><div class="ovbud spinin">${buddySVG(newF,"happy")}</div>
+    <div class="evolved">${fin?"FINAL FORM!":"EVOLVED!"}</div><div class="evname" id="evn"></div>
+    <div class="cmp"><div>${buddySVG(oldF,"happy")}</div>→<div>${buddySVG(newF,"happy")}</div></div>
+    <div class="sub" style="position:relative;z-index:3;margin-bottom:14px">${B.desc}</div><button class="ovbtn" style="animation-delay:2s" id="evok">Let's go!</button>`;
+  o.style.background="#05080dee";W.style.opacity=0;SFX.fanfare();confetti(fin?260:160);fireworks(fin?9:5);
+  const nm=B.name;let i=0;const ty=setInterval(()=>{$("#evn").textContent=nm.slice(0,++i);if(i>=nm.length)clearInterval(ty);},70);
+  setForm();
+  $("#evok").onclick=()=>{closeOvl();res();};
+});}
+
+// ===== CONFETTI / FIREWORKS =====
+const CF=[];let cfOn=false;
+function confetti(n){const c=$("#cf");c.width=innerWidth;c.height=innerHeight;for(let i=0;i<n;i++)CF.push({x:innerWidth/2+RI(-80,80),y:innerHeight*0.4,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,g:.35,s:RI(5,9),c:`hsl(${RI(0,360)},90%,62%)`,r:Math.random()*6,vr:(Math.random()-.5)*.4,life:140,t:"c"});runCF();}
+function fireworks(k){for(let j=0;j<k;j++)setTimeout(()=>{const x=RI(40,innerWidth-40),y=RI(80,innerHeight*0.45),h=RI(0,360);for(let i=0;i<50;i++){const a=i/50*Math.PI*2,sp=RI(3,7);CF.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,g:.08,s:3,c:`hsl(${h+RI(-20,20)},100%,65%)`,r:0,vr:0,life:70,t:"f"});}tone(RI(200,400),.3,"triangle",.05);runCF();},j*380);}
+function runCF(){if(cfOn)return;cfOn=true;const c=$("#cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const f=()=>{x.clearRect(0,0,c.width,c.height);for(let i=CF.length-1;i>=0;i--){const p=CF[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.99;p.r+=p.vr;p.life--;if(p.life<=0||p.y>c.height+20){CF.splice(i,1);continue;}
+    x.globalAlpha=Math.min(1,p.life/30);x.fillStyle=p.c;if(p.t==="f"){x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill();}else{x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();}}
+    if(CF.length)requestAnimationFrame(f);else{cfOn=false;x.clearRect(0,0,c.width,c.height);}};f();}
+
+// ===== PRACTICE EXAM =====
+const EXAM_PLAN={ENZ:2,RESP:2,FERM:1,PHOTO:2,STEM:1,CHROM:1,CYCLE:1,MITO:1,REG:1,MEIO:2,ABN:1};
+function buildExam(){
+  const qs=[];
+  for(const [tag,n] of Object.entries(EXAM_PLAN)){const pool=SH(BANK.map((b,i)=>i).filter(i=>BANK[i][0]===tag));
+    pool.sort((a,b)=>bankWeight(b)-bankWeight(a)+ (Math.random()-.5)*2);for(let k=0;k<n;k++)qs.push(finalize(bankItem(pool[k])));}
+  qs.push(finalize(genCount()));qs.push(genItem("calc"));
+  const v=[genPhase,genKaryo,PK([genCyclePie,genEnzModel,genEnergy,genOrganelle])];
+  for(const g of v){let it;do{it=g();}while(new Set([it.ans,...it.dist]).size!==5);qs.push(finalize(it));}
+  return SH(qs);
+}
+let tmr=null;
+function startExam(){ac();if(!S.exam){S.exam={qs:buildExam(),ans:Array(EXAM_N).fill(null),flags:Array(EXAM_N).fill(false),cur:0,el:0};save();}
+  S.exam.t0=Date.now()-S.exam.el*1000;show("exam");renderExam();clearInterval(tmr);tmr=setInterval(tickT,1000);tickT();}
+const fmtT=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+function tickT(){if(!S.exam)return;S.exam.el=Math.floor((Date.now()-S.exam.t0)/1000);const t=$("#extime");if(t)t.textContent="⏱ "+fmtT(S.exam.el);}
+function renderExam(){
+  const E=S.exam,it=E.qs[E.cur];
+  $("#exbody").innerHTML=`<div class="card"><div class="qmeta">Question ${E.cur+1} of ${EXAM_N}</div><div class="qtext">${it.q}</div>
+    <div class="opts">${it.opts.map((o,k)=>`<button class="opt ${E.ans[E.cur]===k?"sel":""}" data-k="${k}"><span class="L">${"ABCDE"[k]}</span><span>${o}</span></button>`).join("")}</div></div>
+    <div class="exnav"><button id="exprev" ${E.cur===0?"disabled style=opacity:.4":""}>← Prev</button><button class="fl ${E.flags[E.cur]?"on":""}" id="exflag">🚩</button><button id="exnext">${E.cur<EXAM_N-1?"Next →":"Review"}</button></div>
+    <div class="grid">${E.qs.map((_,k)=>`<button data-g="${k}" class="${E.ans[k]!==null?"a":""} ${k===E.cur?"cur":""} ${E.flags[k]?"f":""}">${k+1}</button>`).join("")}</div>
+    <button class="submit" id="exsub">Submit exam (${E.ans.filter(a=>a!==null).length}/${EXAM_N} answered)</button>`;
+  document.querySelectorAll("#exbody .opt").forEach(b=>b.onclick=()=>{E.ans[E.cur]=+b.dataset.k;save();renderExam();});
+  $("#exprev").onclick=()=>{if(E.cur>0){E.cur--;save();renderExam();window.scrollTo(0,0);}};
+  $("#exnext").onclick=()=>{if(E.cur<EXAM_N-1){E.cur++;save();renderExam();window.scrollTo(0,0);}else window.scrollTo(0,document.body.scrollHeight);};
+  $("#exflag").onclick=()=>{E.flags[E.cur]=!E.flags[E.cur];save();renderExam();};
+  document.querySelectorAll("#exbody .grid button").forEach(b=>b.onclick=()=>{E.cur=+b.dataset.g;save();renderExam();window.scrollTo(0,0);});
+  $("#exsub").onclick=submitExam;
+}
+function submitExam(){
+  const E=S.exam;const blank=E.ans.filter(a=>a===null).length,fl=E.flags.filter(Boolean).length;
+  if((blank||fl)&&!confirm(`${blank?blank+" unanswered":""}${blank&&fl?" and ":""}${fl?fl+" flagged":""} question${blank+fl>1?"s":""}. Submit anyway?`))return;
+  clearInterval(tmr);tickT();
+  let c=0;const tags={};
+  E.qs.forEach((it,k)=>{const ok=E.ans[k]===it.ci;if(ok)c++;const t=tags[it.tag]||(tags[it.tag]={a:0,c:0});t.a++;if(ok)t.c++;record(it,ok);});
+  const pct=Math.round(c/EXAM_N*100);
+  const res={date:new Date().toLocaleDateString(),c,n:EXAM_N,pct,time:E.el,tags,qs:E.qs,ans:E.ans};
+  S.exams.push({date:res.date,c,n:EXAM_N,pct,time:E.el});S.lastExam=res;S.exam=null;save();
+  showResult(res,true);
+}
+function showResult(res,fresh){
+  show("examres");
+  const r=52,C=2*Math.PI*r,col=res.pct>=90?"#3ddc84":res.pct>=70?"#ffc94d":"#ff5c6c";
+  const bars=Object.entries(res.tags).sort((a,b)=>a[1].c/a[1].a-b[1].c/b[1].a).map(([t,v])=>{const p=Math.round(v.c/v.a*100);return `<div class="b"><div class="bl"><span>${TAGS[t].icon} ${TAGS[t].name}</span><b>${v.c}/${v.a}</b></div><div class="bt"><div class="bf" style="width:${p}%;background:${p>=85?"var(--good)":p>=65?"var(--gold)":"var(--bad)"}"></div></div></div>`;}).join("");
+  $("#exres").innerHTML=`<h1>Practice Exam Results</h1><div class="sub">${res.date}</div>
+   <div class="ringw"><svg class="ring" viewBox="0 0 130 130"><circle cx="65" cy="65" r="${r}" stroke="#1b2636" stroke-width="12" fill="none"/><circle cx="65" cy="65" r="${r}" stroke="${col}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-res.pct/100)}" transform="rotate(-90 65 65)"/><text x="65" y="66" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">${res.pct}%</text><text x="65" y="88" text-anchor="middle" font-size="13" fill="#8ea0b8">${res.c}/${res.n}</text></svg>
+   <div><div style="font-size:15px">⏱ <b>${fmtT(res.time)}</b></div><div class="sub" style="margin-top:6px">${fresh?`+${res.c*10+(res.pct>=90?100:0)} XP${res.pct>=90?" (incl. 100 bonus!)":""}`:""}</div><div class="sub" style="margin-top:6px">Your misses will show up more in Train.</div></div></div>
+   <div class="card"><div class="qmeta">By topic</div><div class="bars">${bars}</div></div>
+   <div class="seg"><button class="on" data-m="miss">Missed (${res.n-res.c})</button><button data-m="all">All ${res.n}</button></div><div id="rvl"></div>
+   <button class="next" id="resdone">Done</button>`;
+  const rv=m=>{$("#rvl").innerHTML=res.qs.map((it,k)=>[it,k]).filter(([it,k])=>m==="all"||res.ans[k]!==it.ci).map(([it,k])=>{const ok=res.ans[k]===it.ci;return `<div class="card rv"><div class="qmeta">Q${k+1} · ${TAGS[it.tag].name} ${ok?"✅":"❌"}</div><div class="qtext">${it.q}</div>${ok?"":`<div class="ya">Your answer: ${res.ans[k]===null?"(blank)":it.opts[res.ans[k]]}</div>`}<div class="ca">✔ ${it.ans}</div><div class="ex">${it.sol}</div></div>`;}).join("")||`<div class="note">Nothing missed. 🎉</div>`;};
+  rv("miss");
+  document.querySelectorAll("#exres .seg button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#exres .seg button").forEach(x=>x.classList.toggle("on",x===b));rv(b.dataset.m);});
+  $("#resdone").onclick=()=>show("home");
+  if(fresh){const gain=res.c*10+(res.pct>=90?100:0);R={xp:0};setTimeout(()=>examXP(gain,res.pct>=90),400);}
+}
+function examXP(gain,great){
+  const before=lvInfo(S.xp);S.xp+=gain;save();const after=lvInfo(S.xp);
+  const fl=document.createElement("div");fl.className="float";fl.style.left="50%";fl.style.top="40%";fl.innerHTML=`+${gain} XP`;document.body.appendChild(fl);setTimeout(()=>fl.remove(),1300);
+  SFX.bonus();if(great){confetti(160);SFX.fanfare();}
+  if(after.L>before.L){const a=formIndex(before.L),b=formIndex(after.L);enqueue(done=>{levelUp(before.L,after.L).then(()=>b>a?evolve(a,b):null).then(done);});}
+}
+
+// ===== STATS =====
+function renderStats(){
+  const I=lvInfo(S.xp),fi=formIndex(I.L);setForm();
+  const mastered=BANK.filter((b,i)=>{const s=S.items["b"+i];return s&&s.run>=2;}).length;
+  const acc=S.answered?Math.round(S.correct/S.answered*100):0;
+  const tagRows=Object.keys(TAGS).map(t=>{const v=S.tags[t];if(!v)return `<div class="b"><div class="bl"><span>${TAGS[t].icon} ${TAGS[t].name}</span><span class="sub">—</span></div><div class="bt"></div></div>`;const p=Math.round(v.c/v.a*100);return `<div class="b"><div class="bl"><span>${TAGS[t].icon} ${TAGS[t].name}</span><b>${p}% <span class="sub">(${v.a})</span></b></div><div class="bt"><div class="bf" style="width:${p}%;background:${p>=85?"var(--good)":p>=65?"var(--gold)":"var(--bad)"}"></div></div></div>`;}).join("");
+  const missed=Object.entries(S.items).filter(([k,v])=>v.miss>0).sort((a,b)=>b[1].miss-a[1].miss).slice(0,6);
+  $("#stbody").innerHTML=`<h1>Stats</h1><div class="sub">Lv ${I.L} ${FORMS[fi].name} · ${S.xp} total XP</div>
+   <div class="tiles"><div class="tile"><b>${acc}%</b><span>accuracy</span></div><div class="tile"><b>${S.answered}</b><span>answered</span></div><div class="tile"><b>${S.best}</b><span>best streak</span></div>
+   <div class="tile"><b>${mastered}/${BANK.length}</b><span>bank mastered</span></div><div class="tile"><b>${S.rounds}</b><span>rounds</span></div><div class="tile"><b>${S.day.n}🔥</b><span>day streak</span></div></div>
+   <h2>📝 Practice exams</h2>${S.exams.length?`<div class="list">${S.exams.slice(-6).reverse().map(e=>`<div class="it">${e.date} · <b>${e.c}/${e.n}</b> (${e.pct}%) · ⏱ ${fmtT(e.time)}</div>`).join("")}</div><button class="sec" id="revlast">Review last exam</button>`:`<div class="note" style="text-align:left">No exams yet.</div>`}
+   <h2>📊 By topic</h2><div class="card bars">${tagRows}</div>
+   <h2>❌ Most missed</h2><div class="list">${missed.length?missed.map(([k,v])=>{const b=BANK[+k.slice(1)];return `<div class="it"><span class="m">×${v.miss}</span>${b[2]}<div style="color:var(--good);font-weight:700;margin-top:4px">✔ ${b[3]}</div></div>`;}).join(""):`<div class="note" style="text-align:left">Nothing yet. Go train!</div>`}</div>
+   <h2>🧬 Evolution line</h2><div class="evoline">${FORMS.map((F,i)=>`<div class="${i>fi?"lock":""} ${i===fi?"cur":""}">${buddySVG(i,"happy")}<br>${i>fi?"??? · Lv "+F.lv:F.name+" · Lv "+F.lv}</div>`).join("")}</div>
+   <h2>⚙️ Settings</h2><div class="rowbtn"><button class="sec" id="snd">${S.sound?"🔊 Sound on":"🔇 Sound off"}</button><button class="sec danger" id="rst">Reset progress</button></div>
+   <div class="note">Advanced Magnet Biology · Units 5–6 · v${APP_VERSION}</div>`;
+  const rl=$("#revlast");if(rl)rl.onclick=()=>{if(S.lastExam)showResult(S.lastExam,false);};
+  $("#snd").onclick=()=>{S.sound=!S.sound;save();renderStats();};
+  $("#rst").onclick=()=>{if(confirm("Reset ALL progress, XP and your buddy?")){S=defState();save();renderStats();}};
+}
+
+// ===== INIT =====
+function init(){
+  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+  $("#trainbtn").onclick=startRound;$("#exambtn").onclick=startExam;
+  $("#quitr").onclick=()=>{if(confirm("Leave this round? XP you've earned is kept."))show("home");};
+  $("#exsave").onclick=()=>{tickT();save();clearInterval(tmr);show("home");};
+  show("home");
+}
+// cache-busting update check
+(function(){try{if(location.protocol.startsWith("http")&&!sessionStorage.getItem("vchk")){sessionStorage.setItem("vchk","1");
+  fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/APP_VERSION\s*=\s*"([^"]+)"/);if(m&&m[1]!==APP_VERSION)location.replace(location.pathname+"?v="+m[1]);}).catch(()=>{});}}catch(e){}})();
+init();
+
+</script>
+</body>
+</html>
